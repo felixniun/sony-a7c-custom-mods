@@ -110,8 +110,7 @@ sony-a7c-custom-mods/
 衷心感谢每一位推动项目演进的社区开发者与上游开源先驱：
 
 - **[@waisiwei17](https://github.com/waisiwei17)** & [`sony-a7c-open-plugin`](https://github.com/waisiwei17/sony-a7c-open-plugin) — `v0.5.1` / `v1.0` SD-Boot 引导框架与核心插件生态
-- **jerry（[@jbera123](https://github.com/jbera123)）** — 核心 `zvc_fl4.ko` 与 `OpenGate32.mod`
+- **jerry（[@jbera123](https://github.com/jbera123)）** — 核心 `zvc_fl4.ko`、`OpenGate32.mod` 与 `10-bit 4:2:2` 参考方案（`FHD422.mod`）
 - **[`AlphaPrism-dev/emulators`](https://github.com/AlphaPrism-dev/emulators)** — `qemu-a7c` 离线模拟器
-- **社区协作者（私人协作仓库）** — 底座规范、防冲突约定与关键技术参考（应隐私约定不公开仓库地址）
 
 > **合规提示**：本项目仅用于个人学习、研究与非商业交流，严禁收费代装、淘宝/闲鱼/付费群倒卖或去署名再分发。使用前请做好备份并自行承担风险。`Sony` / `α7C` / `ILCE-7C` 为 Sony Corporation 注册商标，本项目与索尼公司无关。
