@@ -109,4 +109,5 @@ sony-a7c-custom-mods/
 
 - [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) — `v0.5.1` / `v1.0` SD-Boot 引导框架与核心插件生态
 - [AlphaPrism-dev/emulators](https://github.com/AlphaPrism-dev/emulators) — `qemu-a7c` 离线模拟器
+- 感谢社区协作者提供的私人参考仓库与技术支持（应隐私约定不公开仓库地址）
 - 本项目仅供学习与个人研究使用，使用前请做好备份并自行承担风险。
