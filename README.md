@@ -11,7 +11,7 @@
 
 基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 个人定制 `SMOD v2` 插件发行仓库（仅发布预编译 `.mod` 与部署文档，不含源码）：
 
-- **5 个自制主力插件**
+- **6 个自制主力插件**
 - **2 个魔改上游插件**（仅保留与上游 `v1.0` 同源的开机自启版）
 
 > **安全声明**：所有插件均为**纯内存 `SMOD v2` 模块**，**不刷写固件 / eMMC、不写入 `Backup.bin`**。拔电池冷重启或移除 `SD:/mods/` 下对应 `.mod` 文件即可 100% 恢复原厂状态。  
@@ -33,6 +33,7 @@
 | **`VideoPP.mod`** | `Auto PP` | v1.7 | 15.9 KB | 开机自启 + 开关 | 切视频档或按录像键时自动开启 PP（默认 `PP10`）并暂时关闭 `LookPicker` 滤镜，退出/停录自动还原 |
 | **`VideoPPSlot.mod`** | `Auto PP Slot` | v1.2 | 836 B | 点按动作 | 配合 `VideoPP.mod`，点按循环切换目标档位 `PP10 → PP9 → PP8` |
 | **`VModeFHD30OS.mod`** | `FHD OS v12` | v12 | 3.3 KB | 开机自启 + 开关 | 1080p 30p 改为 5K 超采（APS-C 4K 超采），画质更清晰锐利 |
+| **`FHD422.mod`** | `FHD 10b 4:2:2` | v1.0 | 4.7 KB | 子菜单开关（默认关） | 1080p 50M 升级为 10-bit 4:2:2（约 96 Mbps），切 4K 不影响（机身不可回放） |
 | **`SteadyRec.mod`** | *(无菜单)* | v1.1 | 5.8 KB | 无菜单自启 | 开始录像自动关闭机身防抖，停录自动恢复（原本手动关闭则不干预） |
 | **`RecFrame.mod`** | *(无菜单)* | v4.2 | 9.3 KB | 无菜单自启 | 录像时屏幕四周显示实心红框提示，停止/进菜单自动隐藏 |
 
@@ -98,7 +99,7 @@ sony-a7c-custom-mods/
     ├── MANIFEST.sha256
     ├── RELEASE_NOTES_2026-12-28.md
     └── mods/
-        ├── custom/              # 5 个自制主力插件
+        ├── custom/              # 6 个自制主力插件
         └── modded/              # 2 个魔改上游插件
 ```
 
