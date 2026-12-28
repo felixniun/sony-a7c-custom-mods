@@ -1,0 +1,8 @@
+# 仅公开 release-2026-12-28/、DEPLOY_FOR_AGENT.md 与 README.md
+# 本地源码、文档、工具、隐私与本机固件导出均不上传
+/*
+!/.gitignore
+!/README.md
+!/DEPLOY_FOR_AGENT.md
+!/release-2026-12-28/
+!/release-2026-12-28/**
