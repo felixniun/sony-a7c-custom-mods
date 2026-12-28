@@ -10,7 +10,6 @@
 2. **前置底座检查**：需要预先安装上游 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) **`v1.0` SD-Boot** 引导壳（且相机蓝牙保持开启）。若用户尚未安装，请先按上游 `DEPLOY_FOR_AGENT.md` 完成底座安装。
 3. **纯拷卡原则**：**严禁**刷写固件 / eMMC、**严禁**修改 `Backup.bin`、**严禁**删除用户 SD 卡原有照片、视频及其他已有插件。
 4. **插件总数上限**：`core.bin` 最多加载 **16 个 `.mod`**。拷贝前必须统计 `SD:/mods/*.mod`（合并去重后）总数 `≤ 16`。
-5. **默认排除实验目录**：不要默认复制 `release-2026-12-28/mods/custom-tools/`（仅限只读逆向诊断与已结案实验）。
 
 ---
 
