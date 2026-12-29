@@ -67,6 +67,12 @@ python3 tools/enable_mod_auto_on.py <SD或本地路径>/SoftSkinMenu.mod
 
 ![FHD422 实拍素材达芬奇属性示例：1920x1080 29.97fps H.264 High 4:2:2 L5.1 Linear PCM](assets/fhd422-sample.jpg)
 
+#### `FHD OS v12` 原生 1080p vs 超采 1080p 放大对比
+
+同机位等比例放大瓶身标签区域对比（左：原厂原生 1080p；右：开启 `FHD OS v12` 超采 1080p）：
+
+![原生 1080p 与 FHD OS v12 超采 1080p 放大对比](assets/fhd-os-compare.jpg)
+
 ---
 
 ## 快速安装与使用
