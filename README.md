@@ -8,7 +8,7 @@
 
 > **🤖 AI Agent 一句话刷入**
 >
-> 请克隆/下载 https://github.com/felixniun/sony-a7c-custom-mods 并阅读其中的 `DEPLOY_FOR_AGENT.md`，先让我勾选要安装的插件，再按步骤安全校验并部署到我的 Sony α7C（FW 2.00）SD 卡。
+> 请下载 https://github.com/felixniun/sony-a7c-custom-mods（含最新 10-bit 4:2:2 `FHD422.mod`、适配上游 `v1.0`/`v1.2.0`）并阅读 `DEPLOY_FOR_AGENT.md`，先列出插件清单让我勾选，再按指南完成 SHA-256 校验与 16 个插件上限检查，安全部署到我的 Sony α7C（FW 2.00）SD 卡。
 
 基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库（含全部 6 个自制插件的完整 C 源码、独立构建脚本与预编译 `.mod`，**不再二次分发任何上游预编译二进制**）：
 

@@ -23,7 +23,7 @@
 | 自制 | `VideoPP.mod` | `Auto PP` | 推荐 | 视频档及拍照/`S&Q`/`MR` 直按录像自动开目标 PP 并绕过 `LookPicker` LUT；离开/停录自动还原 |
 | 自制 | `VideoPPSlot.mod` | `Auto PP Slot` | 推荐（配合 `VideoPP`） | 点按循环切换目标 PP 档位：`PP10 → PP9 → PP8 → PP10` |
 | 自制 | `VModeFHD30OS.mod` | `FHD OS v12` | 推荐 | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + `RCH/RCV` 非对称硬件滤波 |
-| 自制 | `FHD422.mod` | `FHD 10b 4:2:2` | 可选（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），默认开启（`Raw UYVY` + `Stock` GOP），支持机内回放，切 4K 零绿屏（可与 `FHD OS v12` 叠加） |
+| 自制 | `FHD422.mod` | `FHD 10b 4:2:2` | 推荐（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），支持机内回放，切 4K 零绿屏（可与 `FHD OS v12` 叠加） |
 | 自制 | `SteadyRec.mod` | *(无菜单自启)* | 可选 | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭） |
 | 自制 | `RecFrame.mod` | *(无菜单自启)* | 可选 | 录制实心红框叠加层（`6 px` 四角闭合；若已装上游 `v1.2.0` 的 `RecTally.mod`，建议二选一） |
 
@@ -54,4 +54,5 @@ cd release-2026-12-28 && sha256sum -c MANIFEST.sha256
 向用户报告本次写入的文件名、SHA-256 校验结果和当前 `SD:/mods/` 总插件数，并提醒：
 - **拔线、关机、拔电池静置 30 秒以上**再装回开机；
 - 按 `MENU` 进入第 7 页 **`Mods`** 确认新插件已出现并按预期工作；
+- 若安装了 `FHD422.mod`：开机默认开启，切到 `XAVC S HD` 50M 即可拍 10-bit 4:2:2（支持机内回放，切 4K 自动恢复原厂）；推荐搭配 `FHD OS v12`，暗光/调色可把 `Path` 切为 `Z90 DPCM`；
 - 如需恢复：删除 `SD:/mods/` 中对应 `.mod`（或在 SD 卡根目录创建空文件 `A7C_OFF` 临时跳过全部插件）后冷重启即可。
