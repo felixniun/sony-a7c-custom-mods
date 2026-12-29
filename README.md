@@ -4,15 +4,16 @@
 [![Firmware](https://img.shields.io/badge/Firmware-Ver.%202.00%20Only-blue)](#)
 [![Release](https://img.shields.io/badge/Release-2026--12--28-brightgreen)](release-2026-12-28/RELEASE_NOTES_2026-12-28.md)
 [![Safety](https://img.shields.io/badge/Mode-Pure%20RAM%20SMOD%20v2-orange)](#)
+[![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
 > **🤖 AI Agent 一句话刷入**
 >
 > 请克隆/下载 https://github.com/felixniun/sony-a7c-custom-mods 并阅读其中的 `DEPLOY_FOR_AGENT.md`，先让我勾选要安装的插件，再按步骤安全校验并部署到我的 Sony α7C（FW 2.00）SD 卡。
 
-基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 个人定制 `SMOD v2` 插件发行仓库（仅发布预编译 `.mod` 与部署文档，不含源码）：
+基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 个人定制 `SMOD v2` 增量插件发行仓库（仅发布自制预编译 `.mod`、本地补丁脚本与部署文档，不含源码，**不再二次分发任何上游预编译二进制**）：
 
 - **6 个自制主力插件**
-- **2 个魔改上游插件**（仅保留与上游 `v1.0` 同源的开机自启版）
+- **1 个本地 `AUTO_ON` 开关脚本**（[`tools/enable_mod_auto_on.py`](tools/enable_mod_auto_on.py)，用于在您自行下载的上游 `.mod` 上本地开启开机自启）
 
 > **安全声明**：所有插件均为**纯内存 `SMOD v2` 模块**，**不刷写固件 / eMMC、不写入 `Backup.bin`**。拔电池冷重启或移除 `SD:/mods/` 下对应 `.mod` 文件即可 100% 恢复原厂状态。  
 > 仅适用于 **Sony ILCE-7C 固件 Ver. 2.00**（`/version.txt == 39119_05.2021111501`），切勿在 FW 2.03 或其他机型上使用。
@@ -37,14 +38,18 @@
 | **`SteadyRec.mod`** | *(无菜单)* | v1.1 | 5.8 KB | 无菜单自启 | 开始录像自动关闭机身防抖，停录自动恢复（原本手动关闭则不干预） |
 | **`RecFrame.mod`** | *(无菜单)* | v4.2 | 9.3 KB | 无菜单自启 | 录像时屏幕四周显示实心红框提示，停止/进菜单自动隐藏 |
 
-### 二、魔改上游插件（`release-2026-12-28/mods/modded/`）
+### 二、为上游插件本地开启开机自启（`tools/enable_mod_auto_on.py`）
 
-| 插件 | 基于上游版本 | 差异字节 | `flags` 变更 | 魔改内容说明 |
-| :--- | :--- | ---: | :---: | :--- |
-| **`MenuTouchFull.mod`** | `v0.5.1` / `v1.0` (`v3.5.4`) | 1 B | `0x04 → 0x0c` | 开启 `AUTO_ON` 位，改为**开机自启** |
-| **`SoftSkinMenu.mod`** | `v1.0` 可选包 | 1 B | `0x04 → 0x0c` | 开启 `AUTO_ON` 位，改为**开机自启** |
+为遵守上游 `NOTICE` 中“不得未经书面许可二次再分发未开源预编译二进制产物”的条款，本仓库**已移除**此前直接分发的 `MenuTouchFull.mod` 与 `SoftSkinMenu.mod` 预编译副本。
 
-> 注：早期基于 `v0.5.1` 魔改的 `ShutterSound.mod`、`LookPicker.mod`、`ScreenCal.mod` 已因上游 GitHub 更新至 `v1.0` 而移除，请直接使用上游 `v1.0` 原版。
+如果您想让自行从上游仓库下载的 `MenuTouchFull.mod` 或 `SoftSkinMenu.mod` **开机自启**，只需在本地运行：
+
+```bash
+python3 tools/enable_mod_auto_on.py <SD或本地路径>/MenuTouchFull.mod
+python3 tools/enable_mod_auto_on.py <SD或本地路径>/SoftSkinMenu.mod
+```
+
+该脚本仅在本地修改 `SMOD v2` 文件头偏移 `0x08` 处的 `flags` 字段，置位 `AUTO_ON`（`0x08`，例如 `0x04 → 0x0c`），不改动任何代码段或重定位表；加 `--disable` 可恢复默认关闭，加 `--dry-run` 可预览改动。
 
 ### 三、`FHD422.mod`（10-bit 4:2:2）推荐使用说明
 
@@ -68,7 +73,7 @@
 
 ### 1. 前置条件
 1. 相机为 **Sony ILCE-7C FW 2.00**。
-2. 已按上游 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) 安装 **`v1.0` SD-Boot** 机身引导壳（确保蓝牙开启）。
+2. 已按上游 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) 安装 **`v1.0` 或 `v1.2.0` SD-Boot** 机身引导壳（确保蓝牙开启）。若已升级至上游 `v1.2.0`，请注意其默认预装的 `RecTally.mod` 与本仓库 `RecFrame.mod` 功能同类，建议二选一。
 
 ### 2. 部署插件
 将所需 `.mod` 文件复制到插件 SD 卡根目录的 `mods/` 文件夹下（`core.bin` 插件总数上限为 16 个）：
@@ -81,8 +86,8 @@ SD:/mods/
 ├── FHD422.mod
 ├── SteadyRec.mod
 ├── RecFrame.mod
-├── MenuTouchFull.mod
-└── ...（其他上游 v1.0 核心插件）
+├── MenuTouchFull.mod            # 上游原版（可选本地脚本开启自启）
+└── ...（其他上游 v1.0 / v1.2.0 核心插件）
 ```
 
 拔电池静置 30 秒后冷启动相机，按 `MENU` 进入第 7 页 **`Mods`** 即可看到并开关对应插件。
@@ -108,14 +113,18 @@ SD:/mods/
 
 ```text
 sony-a7c-custom-mods/
+├── LICENSE                      # PolyForm Noncommercial 1.0.0 许可原文
+├── NOTICE                       # 非商业用途与强制署名声明（含上游 Required Notice）
+├── THIRD_PARTY_NOTICES.md       # 第三方与上游致谢及再分发边界
 ├── README.md                    # 项目总览与快速安装（本文件）
 ├── DEPLOY_FOR_AGENT.md          # AI Agent 安全部署指南
-└── release-2026-12-28/          # 最新整合发布包 + SHA-256 清单
+├── tools/
+│   └── enable_mod_auto_on.py    # 本地开启/关闭 SMOD v2 AUTO_ON 位的零依赖脚本
+└── release-2026-12-28/          # 最新自制插件发布包 + SHA-256 清单
     ├── MANIFEST.sha256
     ├── RELEASE_NOTES_2026-12-28.md
     └── mods/
-        ├── custom/              # 6 个自制主力插件
-        └── modded/              # 2 个魔改上游插件
+        └── custom/              # 6 个自制主力插件
 ```
 
 ---
@@ -128,4 +137,4 @@ sony-a7c-custom-mods/
 - **jerry（[@jbera123](https://github.com/jbera123)）** — 核心 `zvc_fl4.ko`、`OpenGate32.mod` 与 `10-bit 4:2:2` 参考方案（`FHD422.mod`）
 - **[`AlphaPrism-dev/emulators`](https://github.com/AlphaPrism-dev/emulators)** — `qemu-a7c` 离线模拟器
 
-> **合规提示**：本项目仅用于个人学习、研究与非商业交流，严禁收费代装、淘宝/闲鱼/付费群倒卖或去署名再分发。使用前请做好备份并自行承担风险。`Sony` / `α7C` / `ILCE-7C` 为 Sony Corporation 注册商标，本项目与索尼公司无关。
+> **合规提示**：本项目依据 [`LICENSE`](LICENSE)（**PolyForm Noncommercial 1.0.0**）与 [`NOTICE`](NOTICE) 发布，仅用于个人学习、研究与非商业交流，**严禁收费代装、淘宝/闲鱼/付费群倒卖或去署名再分发**。完整上游致谢与许可边界见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。使用前请做好备份并自行承担风险。`Sony` / `α7C` / `ILCE-7C` 为 Sony Corporation 注册商标，本项目与索尼公司无关。

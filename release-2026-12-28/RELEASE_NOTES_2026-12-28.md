@@ -3,7 +3,7 @@
 目标设备：**Sony ILCE-7C (α7C) FW 2.00**（`/version.txt == 39119_05.2021111501`）  
 底座基线：`waisiwei17/sony-a7c-open-plugin` **`v1.0` SD-Boot**（`core.bin` / `zvc_fl4.ko` Stage 2.3.2）
 
-本次整合将项目下**所有自制插件**与**魔改上游插件**按最新可用版本归档到 `release-2026-12-28/`，全部为纯内存 `SMOD v2` 模块，零刷写固件/eMMC，冷重启即可恢复原厂状态。
+本次整合将项目下**所有自制插件**按最新可用版本归档到 `release-2026-12-28/`，全部为纯内存 `SMOD v2` 模块，零刷写固件/eMMC，冷重启即可恢复原厂状态。
 
 ---
 
@@ -22,16 +22,16 @@
 
 ---
 
-## 二、魔改上游插件（`mods/modded/`）
+## 二、上游插件开机自启（合规调整说明）
 
-仅保留与上游 **`v1.0`** 同源、仍可直接使用的 2 个开机自启魔改插件：
+为遵守上游 `waisiwei17/sony-a7c-open-plugin` 的 `NOTICE` 再分发条款，本仓库已移除此前直接分发的 `mods/modded/MenuTouchFull.mod` 与 `mods/modded/SoftSkinMenu.mod` 预编译二进制。
 
-| 文件名 | 基于上游版本 | 大小 (B) | 差异字节数 | `flags` 变更 | 魔改内容 | SHA-256 |
-| :--- | :--- | ---: | ---: | :---: | :--- | :--- |
-| `MenuTouchFull.mod` | `v0.5.1` / `v1.0` (`v3.5.4`) | 11,568 | 1 B | `0x04 → 0x0c` | 开启 `AUTO_ON` 位，改为**开机自启** | `b883c675f6512b3ebc854819788e54c9a1882531702e15e81b4667d39c6e8eb4` |
-| `SoftSkinMenu.mod` | `v1.0` 可选包 | 288 | 1 B | `0x04 → 0x0c` | 开启 `AUTO_ON` 位，改为**开机自启** | `904e5b20abff15ad16652d5140b8f2d29389a8bd64d28f5b102e2a14b6aa2aaa` |
+如需为自行下载的上游原版开启开机自启，请使用仓库根目录的本地脚本（仅修改 `SMOD v2` 文件头偏移 `0x08` 的 `AUTO_ON` 位 `0x08`，例如 `0x04 → 0x0c`）：
 
-> 注：早期基于 `v0.5.1` 魔改的 `ShutterSound.mod`、`LookPicker.mod`、`ScreenCal.mod` 已因上游 GitHub 更新至 `v1.0`（含稳定性修复）而从本发布包移除，请直接使用上游 `v1.0` 原版。
+```bash
+python3 tools/enable_mod_auto_on.py <路径>/MenuTouchFull.mod
+python3 tools/enable_mod_auto_on.py <路径>/SoftSkinMenu.mod
+```
 
 ---
 

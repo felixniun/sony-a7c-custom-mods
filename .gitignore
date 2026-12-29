@@ -1,8 +1,14 @@
-# 仅公开 release-2026-12-28/、DEPLOY_FOR_AGENT.md 与 README.md
-# 本地源码、文档、工具、隐私与本机固件导出均不上传
+# 仅公开许可声明、部署指南、本地补丁脚本与自制发布产物
+# 本地源码、文档、隐私与本机固件导出均不上传
 /*
 !/.gitignore
+!/LICENSE
+!/NOTICE
+!/THIRD_PARTY_NOTICES.md
 !/README.md
 !/DEPLOY_FOR_AGENT.md
+!/tools/
+/tools/*
+!/tools/enable_mod_auto_on.py
 !/release-2026-12-28/
 !/release-2026-12-28/**

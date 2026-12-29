@@ -7,7 +7,7 @@
 ## 一、安全红线（必须全部遵守）
 
 1. **固件版本锁死**：仅适用于 **ILCE-7C `Ver. 2.00`**（`/version.txt == 39119_05.2021111501`）；若版本不符立即停止。
-2. **前置底座检查**：需要预先安装上游 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) **`v1.0` SD-Boot** 引导壳（且相机蓝牙保持开启）。若用户尚未安装，请先按上游 `DEPLOY_FOR_AGENT.md` 完成底座安装。
+2. **前置底座检查**：需要预先安装上游 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin) **`v1.0` 或 `v1.2.0` SD-Boot** 引导壳（且相机蓝牙保持开启）。若用户尚未安装，请先按上游 `DEPLOY_FOR_AGENT.md` 完成底座安装。
 3. **纯拷卡原则**：**严禁**刷写固件 / eMMC、**严禁**修改 `Backup.bin`、**严禁**删除用户 SD 卡原有照片、视频及其他已有插件。
 4. **插件总数上限**：`core.bin` 最多加载 **16 个 `.mod`**。拷贝前必须统计 `SD:/mods/*.mod`（合并去重后）总数 `≤ 16`。
 
@@ -25,11 +25,14 @@
 | 自制 | `VModeFHD30OS.mod` | `FHD OS v12` | 推荐 | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + `RCH/RCV` 非对称硬件滤波 |
 | 自制 | `FHD422.mod` | `FHD 10b 4:2:2` | 可选（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），默认开启（`Raw UYVY` + `Stock` GOP），支持机内回放，切 4K 零绿屏（可与 `FHD OS v12` 叠加） |
 | 自制 | `SteadyRec.mod` | *(无菜单自启)* | 可选 | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭） |
-| 自制 | `RecFrame.mod` | *(无菜单自启)* | 可选 | 录制实心红框叠加层（`6 px` 四角闭合） |
-| 魔改 | `MenuTouchFull.mod` | *(开机自启)* | 可选（替代原版） | 上游 `v3.5.4` 仅改 `flags 0x04 → 0x0c` 实现开机自启 |
-| 魔改 | `SoftSkinMenu.mod` | *(开机自启)* | 可选（替代原版） | 上游可选包仅改 `flags 0x04 → 0x0c` 实现开机自启 |
+| 自制 | `RecFrame.mod` | *(无菜单自启)* | 可选 | 录制实心红框叠加层（`6 px` 四角闭合；若已装上游 `v1.2.0` 的 `RecTally.mod`，建议二选一） |
 
 > 若用户未安装 `VideoPP.mod`，则不需要安装 `VideoPPSlot.mod`。
+>
+> 如用户希望为自己 SD 卡上已有的上游 `MenuTouchFull.mod` 或 `SoftSkinMenu.mod` 开启**开机自启**，可询问用户同意后使用本仓库本地脚本处理（本仓库不分发上游预编译二进制）：
+> ```bash
+> python3 tools/enable_mod_auto_on.py <SD_ROOT>/mods/MenuTouchFull.mod
+> ```
 
 ### 第 2 步：离线校验发布包完整性
 ```bash
@@ -42,7 +45,7 @@ cd release-2026-12-28 && sha256sum -c MANIFEST.sha256
 2. 检查 `<SD_ROOT>/mods/` 下现有 `.mod` 文件列表与数量，与用户选中列表合并去重后确认总数 **`≤ 16`**。
 
 ### 第 4 步：复制选中插件并回读校验
-1. 将用户选中的 `.mod` 从 `release-2026-12-28/mods/custom/` 或 `release-2026-12-28/mods/modded/` 复制到 `<SD_ROOT>/mods/`（若覆盖同名插件，提前告知用户）。
+1. 将用户选中的 `.mod` 从 `release-2026-12-28/mods/custom/` 复制到 `<SD_ROOT>/mods/`（若覆盖同名插件，提前告知用户）。
 2. 执行 `sync`。
 3. 对 `<SD_ROOT>/mods/` 下刚写入的每个 `.mod` 计算 SHA-256，与 `release-2026-12-28/MANIFEST.sha256` 逐项比对，全部一致视为 PASS。
 4. 安全卸载 `<SD_ROOT>`。
