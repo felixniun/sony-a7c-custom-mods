@@ -7,6 +7,8 @@
 !/THIRD_PARTY_NOTICES.md
 !/README.md
 !/DEPLOY_FOR_AGENT.md
+!/assets/
+!/assets/**
 !/src/
 !/src/**
 !/tools/

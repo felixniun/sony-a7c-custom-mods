@@ -65,6 +65,8 @@ python3 tools/enable_mod_auto_on.py <SD或本地路径>/SoftSkinMenu.mod
   - **`Short`**：画质与流畅度折中。
 - **拍摄建议**：调色首选 **`HLG2` / `HLG3`** 或 **`Cine2` / `Cine4`**；拍 **S-Log3** 建议向右曝光 **`+1.3 ~ +2.0 EV`**（高光不过曝）、色彩空间选 **`S-Gamut3.Cine`**、手动设准白平衡。
 
+![FHD422 实拍素材达芬奇属性示例：1920x1080 29.97fps H.264 High 4:2:2 L5.1 Linear PCM](assets/fhd422-sample.jpg)
+
 ---
 
 ## 快速安装与使用
