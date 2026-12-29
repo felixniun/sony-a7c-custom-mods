@@ -10,9 +10,9 @@
 >
 > 请克隆/下载 https://github.com/felixniun/sony-a7c-custom-mods 并阅读其中的 `DEPLOY_FOR_AGENT.md`，先让我勾选要安装的插件，再按步骤安全校验并部署到我的 Sony α7C（FW 2.00）SD 卡。
 
-基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 个人定制 `SMOD v2` 增量插件发行仓库（仅发布自制预编译 `.mod`、本地补丁脚本与部署文档，不含源码，**不再二次分发任何上游预编译二进制**）：
+基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库（含全部 6 个自制插件的完整 C 源码、独立构建脚本与预编译 `.mod`，**不再二次分发任何上游预编译二进制**）：
 
-- **6 个自制主力插件**
+- **6 个自制主力插件**（含 **`FHD OS v12` 超采**、**`FHD422` 10-bit 4:2:2**、**`Auto PP`** 等完整源码与构建脚本）
 - **1 个本地 `AUTO_ON` 开关脚本**（[`tools/enable_mod_auto_on.py`](tools/enable_mod_auto_on.py)，用于在您自行下载的上游 `.mod` 上本地开启开机自启）
 
 > **安全声明**：所有插件均为**纯内存 `SMOD v2` 模块**，**不刷写固件 / eMMC、不写入 `Backup.bin`**。拔电池冷重启或移除 `SD:/mods/` 下对应 `.mod` 文件即可 100% 恢复原厂状态。  
@@ -109,6 +109,22 @@ SD:/mods/
 
 ---
 
+## 从源码构建
+
+所有 6 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
+
+```bash
+python3 src/build_fhd30os.py    # VModeFHD30OS.mod (FHD OS v12 5K/4K 超采 + 非对称滤波)
+python3 src/build_fhd422.py     # FHD422.mod       (1080p 10-bit 4:2:2)
+python3 src/build_video_pp.py   # VideoPP.mod + VideoPPSlot.mod
+python3 src/build_steady_rec.py # SteadyRec.mod
+python3 src/build_rec_frame.py  # RecFrame.mod
+```
+
+> `src/smod/` 中的 `pack_smod.py` 与 `mod_v2.ld` 衍生自 `ivica00/bionz-x-research`（MIT License，见 [`src/smod/LICENSE_MIT.txt`](src/smod/LICENSE_MIT.txt)）。
+
+---
+
 ## 仓库目录结构
 
 ```text
@@ -118,6 +134,14 @@ sony-a7c-custom-mods/
 ├── THIRD_PARTY_NOTICES.md       # 第三方与上游致谢及再分发边界
 ├── README.md                    # 项目总览与快速安装（本文件）
 ├── DEPLOY_FOR_AGENT.md          # AI Agent 安全部署指南
+├── src/                         # 6 个自制主力插件完整 C 源码与独立构建脚本
+│   ├── vmode_fhd30os.c          # FHD OS v12 超采源码
+│   ├── fhd422.c                 # FHD 10-bit 4:2:2 源码
+│   ├── video_pp.c / video_pp_slot.c / video_pp_common.h
+│   ├── steady_rec.c
+│   ├── rec_frame.c
+│   ├── build_*.py               # 零硬编码路径构建脚本（输出到 build/）
+│   └── smod/                    # MIT SMOD v2 打包器与链接脚本
 ├── tools/
 │   └── enable_mod_auto_on.py    # 本地开启/关闭 SMOD v2 AUTO_ON 位的零依赖脚本
 └── release-2026-12-28/          # 最新自制插件发布包 + SHA-256 清单
