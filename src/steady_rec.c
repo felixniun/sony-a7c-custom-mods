@@ -589,24 +589,11 @@ static int sr_init_once(volatile struct sr_bss *st) {
 /* Single-entry --action toggle (flags=0x10, off_off=0):
  * core.bin loads once and calls sr_life(1) on every subsequent click without wiping __smod_bss. */
 __attribute__((section(".text.arri_life"), visibility("default"), used))
-int sr_life(int arg) {
-    (void)arg;
+int sr_life(int enable) {
     volatile struct sr_bss *st = ST;
 
-    if (!__atomic_load_n(&st->inited, __ATOMIC_ACQUIRE)) {
-        if (sr_init_once(st) != 0) {
-            set_status_err(st->err);
-            log_line("init_err", st->err, 0u);
-            return -1;
-        }
-        __atomic_store_n(&st->enabled, 1u, __ATOMIC_RELEASE);
-        attach_got_hooks(st);
-        set_status(A7C_TR("录影关防抖 ON", "REC SS OFF"));
-        log_line("on", st->hook_mask, st->ss_obj);
-        return 0;
-    }
-
-    if (__atomic_load_n(&st->enabled, __ATOMIC_ACQUIRE)) {
+    if (!enable) {
+        if (!__atomic_load_n(&st->inited, __ATOMIC_ACQUIRE)) return 0;
         __atomic_store_n(&st->enabled, 0u, __ATOMIC_RELEASE);
         dmb_ish();
         detach_got_hooks_safe(st);
@@ -615,11 +602,18 @@ int sr_life(int arg) {
         return 0;
     }
 
-    /* Re-enable on resident mapping: re-attach any unlinked slots without clobbering chain. */
+    if (!__atomic_load_n(&st->inited, __ATOMIC_ACQUIRE)) {
+        if (sr_init_once(st) != 0) {
+            set_status_err(st->err);
+            log_line("init_err", st->err, 0u);
+            return -1;
+        }
+    }
+
     __atomic_store_n(&st->enabled, 1u, __ATOMIC_RELEASE);
     dmb_ish();
     attach_got_hooks(st);
     set_status(A7C_TR("录影关防抖 ON", "REC SS OFF"));
-    log_line("re_on", st->hook_mask, st->on_cnt);
+    log_line("on", st->hook_mask, st->ss_obj);
     return 0;
 }

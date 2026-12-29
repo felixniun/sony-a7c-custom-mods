@@ -401,7 +401,7 @@ static int apply_rw(long fd, int enable) {
     return ok ? 0 : -8;
 }
 
-static int vmode_toggle_action(void) {
+static int vmode_toggle_action(int req_on) {
     struct vm_probe pr;
     int rc = 0;
 
@@ -462,7 +462,13 @@ static int vmode_toggle_action(void) {
         goto out;
     }
 
-    int want_enable = (pr.state == VM_ST_STOCK) ? 1 : 0;
+    int want_enable = req_on ? 1 : 0;
+    if ((want_enable && pr.state == VM_ST_PATCHED) || (!want_enable && pr.state == VM_ST_STOCK)) {
+        VM_BSS->active = want_enable ? 1u : 0u;
+        set_status(want_enable ? A7C_TR("5K超采 ON", "FHD OS ON") : "OFF");
+        rc = 0;
+        goto out;
+    }
 
     /* 4. RW 16-bit write + readback verify + rollback on mismatch. */
     rc = apply_rw(fd, want_enable);
@@ -485,6 +491,5 @@ out:
 
 __attribute__((section(".text.arri_life"), visibility("default"), used))
 void vmode_life(int on) {
-    (void)on;
-    (void)vmode_toggle_action();
+    (void)vmode_toggle_action(on ? 1 : 0);
 }
