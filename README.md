@@ -6,6 +6,8 @@
 [![Safety](https://img.shields.io/badge/Mode-Pure%20RAM%20SMOD%20v2-orange)](#)
 [![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
+> **🔥 最新更新（2026-12-29）**：`VideoPP.mod`（v1.7）& `VideoPPSlot.mod`（v1.3）已更新 —— 点按 `Auto PP Slot` 循环切换 `PP10 → PP9 → PP8` 时自动保存至 `SD:/PPREC.CFG`，**关机/拔电池后下次开机直接沿用上次所选档位**（零写入 `Backup.bin`）。
+
 > **🤖 AI Agent 一句话刷入**
 >
 > 请下载 https://github.com/felixniun/sony-a7c-custom-mods（含最新 10-bit 4:2:2 `FHD422.mod`、适配上游 `v1.0`/`v1.2.0`）并阅读 `DEPLOY_FOR_AGENT.md`，先列出插件清单让我勾选，再按指南完成 SHA-256 校验与 16 个插件上限检查，安全部署到我的 Sony α7C（FW 2.00）SD 卡。
@@ -32,7 +34,7 @@
 | 插件 | 菜单名 | 版本 | 大小 | 启动方式 | 功能简介 |
 | :--- | :--- | :---: | ---: | :---: | :--- |
 | **`VideoPP.mod`** | `Auto PP` | v1.7 | 15.9 KB | 开机自启 + 开关 | 切视频档或按录像键时自动开启 PP（默认 `PP10`）并暂时关闭 `LookPicker` 滤镜，退出/停录自动还原 |
-| **`VideoPPSlot.mod`** | `Auto PP Slot` | v1.2 | 836 B | 点按动作 | 配合 `VideoPP.mod`，点按循环切换目标档位 `PP10 → PP9 → PP8` |
+| **`VideoPPSlot.mod`** | `Auto PP Slot` | v1.3 | 2.2 KB | 点按动作 | 配合 `VideoPP.mod`，点按循环切换目标档位 `PP10 → PP9 → PP8`，自动保存至 `SD:/PPREC.CFG`（断电记忆） |
 | **`VModeFHD30OS.mod`** | `FHD OS v12` | v12 | 3.3 KB | 开机自启 + 开关 | 1080p 30p 改为 5K 超采（APS-C 4K 超采），画质更清晰锐利 |
 | **`FHD422.mod`** | `FHD 10b 4:2:2` | v1.0 | 4.7 KB | 开机自启 + 子菜单 | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），默认开启（`Raw UYVY` + `Stock` GOP），支持机内直接回放，切 4K 不影响 |
 | **`SteadyRec.mod`** | *(无菜单)* | v1.1 | 5.8 KB | 无菜单自启 | 开始录像自动关闭机身防抖，停录自动恢复（原本手动关闭则不干预） |

@@ -64,6 +64,7 @@ typedef struct {
     volatile uint32_t orig_obj_async; /* saved original libObj IssueCommandAsync target */
     volatile uint32_t orig_obj_set;   /* saved original libObj AddParam target */
     volatile uint32_t vpp_fsl_va;     /* VideoPP.mod g_fsl address (0 when unloaded) */
+    volatile uint32_t fsys_base;      /* libInfraFsys.so base VA (cached by VideoPP.mod) */
 } VideoPPShm;
 
 static inline int32_t vpp_sys3(int32_t n, uint32_t a, uint32_t b, uint32_t c) {

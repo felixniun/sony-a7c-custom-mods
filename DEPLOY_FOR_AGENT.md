@@ -21,7 +21,7 @@
 | 组别 | 文件名 | 菜单名 | 默认状态 | 功能说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | 自制 | `VideoPP.mod` | `Auto PP` | 推荐 | 视频档及拍照/`S&Q`/`MR` 直按录像自动开目标 PP 并绕过 `LookPicker` LUT；离开/停录自动还原 |
-| 自制 | `VideoPPSlot.mod` | `Auto PP Slot` | 推荐（配合 `VideoPP`） | 点按循环切换目标 PP 档位：`PP10 → PP9 → PP8 → PP10` |
+| 自制 | `VideoPPSlot.mod` | `Auto PP Slot` | 推荐（配合 `VideoPP`） | 点按循环切换目标 PP 档位：`PP10 → PP9 → PP8 → PP10`（自动保存至 `SD:/PPREC.CFG`，关机后下次开机直接沿用） |
 | 自制 | `VModeFHD30OS.mod` | `FHD OS v12` | 推荐 | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + `RCH/RCV` 非对称硬件滤波 |
 | 自制 | `FHD422.mod` | `FHD 10b 4:2:2` | 推荐（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），支持机内回放，切 4K 零绿屏（可与 `FHD OS v12` 叠加） |
 | 自制 | `SteadyRec.mod` | *(无菜单自启)* | 可选 | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭） |

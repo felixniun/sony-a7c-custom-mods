@@ -1294,6 +1294,7 @@ int on_off(int enable) {
     if (!g_libdl_base)                                   { g_err = 3u; write_log(); return 0; }
 
     /* Optional read-only SD:/PPREC.CFG override */
+    if (g_shm && g_fsys_base) g_shm->fsys_base = g_fsys_base;
     init_fsys_ro();
     uint32_t cfg_en = 1u;
     try_load_cfg(&cfg_en);
