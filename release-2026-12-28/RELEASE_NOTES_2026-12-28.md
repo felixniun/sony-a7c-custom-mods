@@ -16,7 +16,7 @@
 | `VideoPP.mod` | `Auto PP` | v1.7 | 15,892 | `0x08` | 标准视频档及拍照/S&Q/MR 直按红点录像时自动开启目标 PP（默认 `PP10 HLG`）并无损绕过 `LookPicker` LUT；离开/停录自动还原；零写 `Backup.bin`，永久跳板零冲突 | `35f03e5399403b341f7a26d7bd05eccdd78a92f6f6a6b068b1ef9cd1cc3fa613` |
 | `VideoPPSlot.mod` | `Auto PP Slot` | v1.2 | 836 | `0x10` | 配合 `VideoPP.mod` 点按循环切换目标档位 `PP10 → PP9 → PP8 → PP10`，右侧 `FSL1` 实时显示当前档位 | `27aab7f567bbdc1d7a0f49df405ea6b116e679bf698e5b943f1a4717851a9637` |
 | `VModeFHD30OS.mod` | `FHD OS v12` | v12 | 3,308 | `0x08` | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + 非对称 `RCH/RCV` 硬件滤波（`Y_H=-34 / Y_V=-7 / C=0`），真机 MTF 横竖均衡接近 4K 缩图 | `6469f479efa82a9b6790a218e46b8f4c2a907b886151729bbe5e48ed9c43a784` |
-| `FHD422.mod` | `FHD 10b 4:2:2` | v1.0 | 4,724 | `0x20` | 独立叠加 1080p 50M 档位 `High 4:2:2` 10-bit (~96 Mbps)，内置 `Z90 DPCM`（推荐）/ `Raw UYVY` 双路径与 `GOP` 子菜单；真 4:2:2 已像素级验证、α7C 实测支持机内回放；14B 自动防绿屏联动保 4K 零绿屏，与 `FHD OS v12` 零页冲突 | `971ee8e71c152374ca2be8f8f6a46558b1c3a2a641aa203caefa8f12de068367` |
+| `FHD422.mod` | `FHD 10b 4:2:2` | v1.0 | 4,724 | `0x28` | 开机自启（默认 `Raw UYVY` + `Stock` GOP），独立叠加 1080p 50M 档位 `High 4:2:2` 10-bit (~96 Mbps)，内置 `Raw UYVY` / `Z90 DPCM` 双路径与 `GOP` 子菜单；真 4:2:2 已像素级验证、α7C 实测支持机内回放；14B 自动防绿屏联动保 4K 零绿屏，与 `FHD OS v12` 零页冲突 | `33de47b2cb344d4f726c3d274647527dc56dfcde5c72ea7b3096cff58b28cd47` |
 | `SteadyRec.mod` | *(无菜单自启)* | v1.1 | 5,808 | `0x08` | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭）；v1.1 修复异步回显误清零导致停录不恢复的 Bug | `4d02cdb78d6209e0f6c3bad4289be152aedc31a76af7bb8e9412beb156ca05d7` |
 | `RecFrame.mod` | *(无菜单自启)* | v4.2 | 9,328 | `0x08` | 录制实心红框叠加层（`6 px` 四角闭合，挂钩 `libMWF.so + 0x043b18`，支持 `SD:/RECFRAME.CFG` 微调） | `8195c8df9e95869c21e0fb68862d7a5ea2067d45c508c510f22eb302d82bbb21` |
 
