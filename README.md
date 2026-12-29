@@ -6,7 +6,11 @@
 [![Safety](https://img.shields.io/badge/Mode-Pure%20RAM%20SMOD%20v2-orange)](#)
 [![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
-> **🔥 最新更新（2026-12-29）**：`VideoPP.mod`（v1.7）& `VideoPPSlot.mod`（v1.3）已更新 —— 点按 `Auto PP Slot` 循环切换 `PP10 → PP9 → PP8` 时自动保存至 `SD:/PPREC.CFG`，**关机/拔电池后下次开机直接沿用上次所选档位**（零写入 `Backup.bin`）。
+> **🔥 最新更新（2026-12-29 稳定性修复）**：
+> - **`VideoPP.mod`（v2.0）**：把原来的 `VideoPPSlot.mod` **合并进来**了，现在只需要装这一个插件（省 1 个插件槽位），在子菜单里就能直接选 `PP10 / PP9 / PP8` 和滤镜联动，体积精简到 **7.4 KB**，运行更稳。
+> - **`FHD422.mod`（v1.1）**：现在 **NTSC / PAL 全制式都能正常用**，增加了和 `OpenGate32` 的防冲突保护，体积精简到 **3.4 KB**。
+> - **`VModeFHD30OS.mod`（v12.1）**：修复制式识别，**NTSC / PAL 全制式通用**，改为菜单里点按开关并实时显示状态，体积精简到 **2.1 KB**。
+> - **`SteadyRec.mod`（v1.2）**：优化稳定性并改为菜单里点按开关；小提示：录像中途突然断电会导致机身防抖留在关闭状态，需要回原厂菜单手动打开，建议按需使用。
 
 > **🤖 AI Agent 一句话刷入**
 >
@@ -33,11 +37,11 @@
 
 | 插件 | 菜单名 | 版本 | 大小 | 启动方式 | 功能简介 |
 | :--- | :--- | :---: | ---: | :---: | :--- |
-| **`VideoPP.mod`** | `Auto PP` | v1.7 | 15.9 KB | 开机自启 + 开关 | 切视频档或按录像键时自动开启 PP（默认 `PP10`）并暂时关闭 `LookPicker` 滤镜，退出/停录自动还原 |
-| **`VideoPPSlot.mod`** | `Auto PP Slot` | v1.3 | 2.2 KB | 点按动作 | 配合 `VideoPP.mod`，点按循环切换目标档位 `PP10 → PP9 → PP8`，自动保存至 `SD:/PPREC.CFG`（断电记忆） |
-| **`VModeFHD30OS.mod`** | `FHD OS v12` | v12 | 3.3 KB | 开机自启 + 开关 | 1080p 30p 改为 5K 超采（APS-C 4K 超采），画质更清晰锐利 |
-| **`FHD422.mod`** | `FHD 10b 4:2:2` | v1.0 | 4.7 KB | 开机自启 + 子菜单 | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），默认开启（`Raw UYVY` + `Stock` GOP），支持机内直接回放，切 4K 不影响 |
-| **`SteadyRec.mod`** | *(无菜单)* | v1.1 | 5.8 KB | 无菜单自启 | 开始录像自动关闭机身防抖，停录自动恢复（原本手动关闭则不干预） |
+| **`VideoPP.mod`** | `视频自动PP` | v2.0 | 7.4 KB | 按 MENU 自启 + 子菜单 | 已合并 `VideoPPSlot`（**不用再单独装**），切视频档或录像时自动开 PP 并暂停滤镜，子菜单直接切换 `PP10/9/8` |
+| **`VideoPPSlot.mod`** | *(已合并)* | v1.3 | 2.2 KB | *(可删掉)* | 已被 `VideoPP.mod` v2.0 替代，**不用再装**，省 1 个插件槽位 |
+| **`VModeFHD30OS.mod`** | `1080p 5K超采` | v12.1 | 2.1 KB | 点按开关 + 状态显示 | 1080p 30p 改为 5K 超采（APS-C 4K 超采），NTSC/PAL 通用，画质更清晰锐利 |
+| **`FHD422.mod`** | `1080p 10b 422` | v1.1 | 3.4 KB | 按 MENU 自启 + 子菜单 | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），NTSC/PAL 通用，支持机内直接回放，切 4K 不影响 |
+| **`SteadyRec.mod`** | `录影自动关防抖` | v1.2 | 3.5 KB | 点按开关 + 状态显示 | 开始录像自动关闭防抖、停录恢复；录像中途断电防抖会留在关，建议按需开启 |
 | **`RecFrame.mod`** | *(无菜单)* | v4.2 | 9.3 KB | 无菜单自启 | 录像时屏幕四周显示实心红框提示，停止/进菜单自动隐藏 |
 
 ### 二、为上游插件本地开启开机自启（`tools/enable_mod_auto_on.py`）

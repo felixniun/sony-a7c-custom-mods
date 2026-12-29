@@ -13,11 +13,11 @@
 
 | 文件名 | 菜单名 | 版本 | 大小 (B) | `flags` | 核心功能 | SHA-256 |
 | :--- | :--- | :---: | ---: | :---: | :--- | :--- |
-| `VideoPP.mod` | `Auto PP` | v1.7 | 15,924 | `0x08` | 标准视频档及拍照/S&Q/MR 直按红点录像时自动开启目标 PP（默认 `PP10 HLG`）并无损绕过 `LookPicker` LUT；离开/停录自动还原；零写 `Backup.bin`，永久跳板零冲突 | `11f9b239bdaac641270b4dfa1460a68c44952e06f5edbe1f1875a2c8cd01f44c` |
-| `VideoPPSlot.mod` | `Auto PP Slot` | v1.3 | 2,212 | `0x10` | 配合 `VideoPP.mod` 点按循环切换目标档位 `PP10 → PP9 → PP8 → PP10`，右侧 `FSL1` 实时显示当前档位，并自动保存至 `SD:/PPREC.CFG`（关机/拔电池记忆） | `869b87b2273a976448a23ee17411a71892d21b70c439c265c4fcfad33e6cc2e7` |
-| `VModeFHD30OS.mod` | `FHD OS v12` | v12 | 3,308 | `0x08` | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + 非对称 `RCH/RCV` 硬件滤波（`Y_H=-34 / Y_V=-7 / C=0`），真机 MTF 横竖均衡接近 4K 缩图 | `6469f479efa82a9b6790a218e46b8f4c2a907b886151729bbe5e48ed9c43a784` |
-| `FHD422.mod` | `FHD 10b 4:2:2` | v1.0 | 4,724 | `0x28` | 开机自启（默认 `Raw UYVY` + `Stock` GOP），独立叠加 1080p 50M 档位 `High 4:2:2` 10-bit (~96 Mbps)，内置 `Raw UYVY` / `Z90 DPCM` 双路径与 `GOP` 子菜单；真 4:2:2 已像素级验证、α7C 实测支持机内回放；14B 自动防绿屏联动保 4K 零绿屏，与 `FHD OS v12` 零页冲突 | `33de47b2cb344d4f726c3d274647527dc56dfcde5c72ea7b3096cff58b28cd47` |
-| `SteadyRec.mod` | *(无菜单自启)* | v1.1 | 5,808 | `0x08` | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭）；v1.1 修复异步回显误清零导致停录不恢复的 Bug | `4d02cdb78d6209e0f6c3bad4289be152aedc31a76af7bb8e9412beb156ca05d7` |
+| `VideoPP.mod` | `视频自动PP` | v2.0 | 7,388 | `0x28` | 已合并原 `VideoPPSlot` 为单模块子菜单（`目标PP: PP10/9/8`、`滤镜联动: 录像暂停/保持开启`），按 MENU 自启 | `0d637fc95b6f73ddf70b304bdfe757bb73631e5a268c0d2cabae1d044fc717cc` |
+| `VideoPPSlot.mod` | *(已合并)* | v1.3 | 2,212 | `0x10` | 旧版独立切槽模块，已被 `VideoPP.mod` v2.0 替代（无需再安装） | `869b87b2273a976448a23ee17411a71892d21b70c439c265c4fcfad33e6cc2e7` |
+| `VModeFHD30OS.mod` | `1080p 5K超采` | v12.1 | 2,144 | `0x10` | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采；NTSC/PAL 全制式通用，单按开关 + 状态显示 | `498c71def561d751c24109e7985291f74573cb055a35a50cee2fbde762f420ef` |
+| `FHD422.mod` | `1080p 10b 422` | v1.1 | 3,428 | `0x28` | 按 MENU 自启，1080p 50M `High 4:2:2` 10-bit (~96 Mbps)；NTSC/PAL 全制式通用，支持机内回放，切 4K 不影响，含 `OpenGate32` 互斥保护 | `fda235177a0ab0667bb04fa32bc3a43afb0a23affdd48a85ae76f2eedefff02e` |
+| `SteadyRec.mod` | `录影自动关防抖` | v1.2 | 3,476 | `0x10` | 录影自动关防抖、停录恢复；点按开关 + 状态显示（注意：录影中途断电会使防抖留在关，按需开启） | `4827b407b0c8f36b43e540cf6683be1ab8b3098d8315de3ddd179f2df1fa4bef` |
 | `RecFrame.mod` | *(无菜单自启)* | v4.2 | 9,328 | `0x08` | 录制实心红框叠加层（`6 px` 四角闭合，挂钩 `libMWF.so + 0x043b18`，支持 `SD:/RECFRAME.CFG` 微调） | `8195c8df9e95869c21e0fb68862d7a5ea2067d45c508c510f22eb302d82bbb21` |
 
 ---

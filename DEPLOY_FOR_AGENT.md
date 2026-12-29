@@ -20,14 +20,13 @@
 
 | 组别 | 文件名 | 菜单名 | 默认状态 | 功能说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| 自制 | `VideoPP.mod` | `Auto PP` | 推荐 | 视频档及拍照/`S&Q`/`MR` 直按录像自动开目标 PP 并绕过 `LookPicker` LUT；离开/停录自动还原 |
-| 自制 | `VideoPPSlot.mod` | `Auto PP Slot` | 推荐（配合 `VideoPP`） | 点按循环切换目标 PP 档位：`PP10 → PP9 → PP8 → PP10`（自动保存至 `SD:/PPREC.CFG`，关机后下次开机直接沿用） |
-| 自制 | `VModeFHD30OS.mod` | `FHD OS v12` | 推荐 | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采 + `RCH/RCV` 非对称硬件滤波 |
-| 自制 | `FHD422.mod` | `FHD 10b 4:2:2` | 推荐（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），支持机内回放，切 4K 零绿屏（可与 `FHD OS v12` 叠加） |
-| 自制 | `SteadyRec.mod` | *(无菜单自启)* | 可选 | 开始录制自动关闭防抖、停录自动恢复（尊重手动关闭） |
+| 自制 | `VideoPP.mod` | `视频自动PP` | 推荐（已合并切槽） | 切视频档或按录像键自动开目标 PP 并暂停 `LookPicker` 滤镜；子菜单直接选 `PP10/9/8`（**无需再装 `VideoPPSlot.mod`**） |
+| 自制 | `VModeFHD30OS.mod` | `1080p 5K超采` | 推荐（点按开关） | 1080p 30p 5K 超采 + APS-C 4K 超采，NTSC/PAL 通用，菜单内点按切换并显示状态 |
+| 自制 | `FHD422.mod` | `1080p 10b 422` | 推荐（默认开启） | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），NTSC/PAL 通用，支持机内回放，切 4K 不影响 |
+| 自制 | `SteadyRec.mod` | `录影自动关防抖` | 可选（按需开启） | 录影自动关防抖、停录恢复（注意：录像中途断电会使防抖留在关闭状态） |
 | 自制 | `RecFrame.mod` | *(无菜单自启)* | 可选 | 录制实心红框叠加层（`6 px` 四角闭合；若已装上游 `v1.2.0` 的 `RecTally.mod`，建议二选一） |
 
-> 若用户未安装 `VideoPP.mod`，则不需要安装 `VideoPPSlot.mod`。
+> `VideoPP.mod` v2.0 已内置档位切换功能，**无需再安装 `VideoPPSlot.mod`**（如 SD 卡已有旧版 `VideoPPSlot.mod`，可提醒用户删除以节省插件槽位）。
 >
 > 如用户希望为自己 SD 卡上已有的上游 `MenuTouchFull.mod` 或 `SoftSkinMenu.mod` 开启**开机自启**，可询问用户同意后使用本仓库本地脚本处理（本仓库不分发上游预编译二进制）：
 > ```bash
