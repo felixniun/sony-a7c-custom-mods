@@ -1,13 +1,15 @@
 /* MIT License - See NOTICE in src/mods/vmode_fhd30os/
- * VModeFHD30OS.mod v12.1 -- Hardened RAM-only SMOD v2 action mod for Sony ILCE-7C FW 2.00.
+ * VModeFHD30OS.mod v12.2 -- Hardened RAM-only SMOD v2 action mod for Sony ILCE-7C FW 2.00.
  *
- * Oversampled 1080p 30p (5K FF) & APS-C 30p/24p (4K) + H/V Balanced Luma Filter (Y_H=-34, Y_V=-7):
+ * Strictly 30p (NTSC) / 25p (PAL) oversampled 1080p (FF 5K/6K & APS-C 4K) + H/V Balanced Luma Filter:
+ *   - Removes 0x0393F182 (non-30p/24p branch 0x0393F11C hit by 60p/50p, which forced m26 29.97p and froze 60p!)
+ *     and removes 0x0393EF44 (24p APS-C). Only 0x0393EF90 ([r3,#28]==2, 30p NTSC / 25p PAL) is patched.
  *   - Action mode (SMOD_V2_FLAG_ACTION, off_off=0, default OFF) + FSL1 live status bar (__smod_bss[0..63]).
  *   - Toggle state is derived purely from live RAM bytes (all_old -> patch ON, all_new -> restore OFF).
  *   - Strict fail-closed pure-RAM guard order (ZERO MMIO reads, works on both NTSC and PAL bodies):
  *       1. ORIL v4 header check (PA 0x035C6000).
  *       2. MODE_PA check (PA 0x0428DD24 in the 8 verified FF photo live-view IDs).
- *       3. RO probe of all 43 halfwords across the 3 av-cam pages (refuses partial/foreign bytes).
+ *       3. RO probe of all 41 halfwords across the 2 av-cam pages (refuses partial/foreign bytes).
  *       4. RW 16-bit aligned write + dsb + full readback verification + rollback on mismatch.
  *   - Default build emits ZERO /tmp_bt or /tmp logs. Optional -DDEBUG_LOG writes strictly capped at 8 KiB
  *     under /tmp_bt/mods/vmode_fhd30os.log (never falls back to persistent eMMC /tmp).
@@ -49,8 +51,8 @@
 #define HDR_184 0x64587400u
 #define HDR_188 0x000CA5C0u
 
-#define NUM_PAGES       3u
-#define NUM_PATCHES     43u
+#define NUM_PAGES       2u
+#define NUM_PATCHES     41u
 #define VM_FSL1_MAGIC   0x46534C31u /* "FSL1" */
 #define VM_LOG_MAX_B    8192u
 
@@ -77,18 +79,17 @@ extern uint8_t __smod_bss[] __attribute__((visibility("hidden")));
 #define VM_BSS ((volatile struct vmode_bss *)__smod_bss)
 
 static const uint32_t k_pages[NUM_PAGES] = {
-    0x0393e000u, /* 0: ModeControl.cpp (24p APS-C) */
-    0x0393f000u, /* 1: ModeControl.cpp (30p FF + 30p APS-C) */
-    0x0393c000u, /* 2: Movie sequence RCH+RCV filter init (0x0393c12a..0x0393c177) */
+    0x0393f000u, /* 0: ModeControl.cpp 0x0393EF90 (30p NTSC / 25p PAL ONLY) */
+    0x0393c000u, /* 1: Movie sequence RCH+RCV filter init (0x0393c12a..0x0393c177) */
 };
 
 static const Patch16 k_patches[NUM_PATCHES] = {
-    /* 0..3: ModeControl.cpp 30p FF + APS-C 30/24p oversampling (24p FF left 100% stock!) */
-    { 0xf44u, 0u, 2u, 0xd111u, 0xbf00u }, /* 0x0393EF44: 24p APS-C -> m25 (4K) */
-    { 0x00eu, 1u, 2u, 0xd10au, 0xbf00u }, /* 0x0393F00E: 30p FF -> m26 (5K) */
-    { 0x056u, 1u, 2u, 0xd111u, 0xbf00u }, /* 0x0393F056: 30p APS-C -> m24 (4K) */
-    { 0x182u, 1u, 2u, 0xd126u, 0xbf00u }, /* 0x0393F182: 30p FF fallback -> m26 (5K) */
-    /* 4..42: Movie sequence filter init 0x0393c12a..0x0393c177 (78 bytes in-place):
+    /* 0..1: ModeControl.cpp 0x0393EF90 ([r3,#28]==2: 30p NTSC / 25p PAL ONLY).
+     * 0x0393EF44 (24p APS-C), 0x0393EF1E (24p FF), and 0x0393F182 (0x0393F11C default/60p/50p)
+     * are ALL left 100% stock so 60p/50p/24p/120p/4K never hit a mismatched sensor mode! */
+    { 0x00eu, 0u, 2u, 0xd10au, 0xbf00u }, /* 0x0393F00E: FF 30p->m26(5K) / PAL 25p->m27(6K) */
+    { 0x056u, 0u, 2u, 0xd111u, 0xbf00u }, /* 0x0393F056: APS-C 30p/25p->m24(4K) */
+    /* 2..40: Movie sequence filter init 0x0393c12a..0x0393c177 (78 bytes in-place):
      *   if (*(uint8_t*)(r4 + 335) <= 7) {           // 1080p (width <= 2047)
      *       *(uint32_t*)(r4 + 2140) = 0;            // filter_mode = AUTO
      *       *(int16_t*) (r4 + 2144) = -34;          // Y_H = -34 (+34% Luma H passband)
@@ -98,45 +99,45 @@ static const Patch16 k_patches[NUM_PATCHES] = {
      *       ...
      *   }
      */
-    { 0x12au, 2u, 2u, 0xb288u, 0xf604u },
-    { 0x12cu, 2u, 2u, 0x280bu, 0x005cu },
-    { 0x12eu, 2u, 2u, 0xd80fu, 0xf894u },
-    { 0x130u, 2u, 2u, 0xb209u, 0x214fu },
-    { 0x132u, 2u, 2u, 0xf640u, 0x2a07u },
-    { 0x134u, 2u, 2u, 0x6009u, 0xd808u },
-    { 0x136u, 2u, 2u, 0x408au, 0x6003u },
-    { 0x138u, 2u, 2u, 0xea02u, 0x6083u },
-    { 0x13au, 2u, 2u, 0x0000u, 0xf06fu },
-    { 0x13cu, 2u, 2u, 0xb140u, 0x0221u },
-    { 0x13eu, 2u, 2u, 0xf8c4u, 0x8082u },
-    { 0x140u, 2u, 2u, 0x385cu, 0xf06fu },
-    { 0x142u, 2u, 2u, 0xf8a4u, 0x0206u },
-    { 0x144u, 2u, 2u, 0x3860u, 0x80c2u },
-    { 0x146u, 2u, 2u, 0xf8a4u, 0xe017u },
-    { 0x148u, 2u, 2u, 0x3862u, 0xb28au },
-    { 0x14au, 2u, 2u, 0xf8a4u, 0x2a0bu },
-    { 0x14cu, 2u, 2u, 0x3864u, 0xd80au },
-    { 0x14eu, 2u, 2u, 0xe011u, 0xb209u },
-    { 0x150u, 2u, 2u, 0x6cebu, 0x2201u },
-    { 0x152u, 2u, 2u, 0x7e1au, 0x408au },
-    { 0x154u, 2u, 2u, 0xf8b3u, 0xf640u },
-    { 0x156u, 2u, 2u, 0xe012u, 0x6109u },
-    { 0x158u, 2u, 2u, 0x3a00u, 0x420au },
-    { 0x15au, 2u, 2u, 0x8a98u, 0xd003u },
-    { 0x15cu, 2u, 2u, 0xbf18u, 0x6003u },
-    { 0x15eu, 2u, 2u, 0x2201u, 0x6043u },
-    { 0x160u, 2u, 2u, 0xf8c4u, 0x6083u },
-    { 0x162u, 2u, 2u, 0x285cu, 0xe009u },
-    { 0x164u, 2u, 2u, 0x8a1au, 0x6cebu },
-    { 0x166u, 2u, 2u, 0x8adbu, 0x7e1au },
-    { 0x168u, 2u, 2u, 0xf8a4u, 0x2a00u },
-    { 0x16au, 2u, 2u, 0xe862u, 0xbf18u },
-    { 0x16cu, 2u, 2u, 0xf8a4u, 0x2201u },
-    { 0x16eu, 2u, 2u, 0x2860u, 0x6002u },
-    { 0x170u, 2u, 2u, 0xf8a4u, 0x6919u },
-    { 0x172u, 2u, 2u, 0x0864u, 0x695au },
-    { 0x174u, 2u, 2u, 0xf8a4u, 0x6041u },
-    { 0x176u, 2u, 2u, 0x3866u, 0x6082u },
+    { 0x12au, 1u, 2u, 0xb288u, 0xf604u },
+    { 0x12cu, 1u, 2u, 0x280bu, 0x005cu },
+    { 0x12eu, 1u, 2u, 0xd80fu, 0xf894u },
+    { 0x130u, 1u, 2u, 0xb209u, 0x214fu },
+    { 0x132u, 1u, 2u, 0xf640u, 0x2a07u },
+    { 0x134u, 1u, 2u, 0x6009u, 0xd808u },
+    { 0x136u, 1u, 2u, 0x408au, 0x6003u },
+    { 0x138u, 1u, 2u, 0xea02u, 0x6083u },
+    { 0x13au, 1u, 2u, 0x0000u, 0xf06fu },
+    { 0x13cu, 1u, 2u, 0xb140u, 0x0221u },
+    { 0x13eu, 1u, 2u, 0xf8c4u, 0x8082u },
+    { 0x140u, 1u, 2u, 0x385cu, 0xf06fu },
+    { 0x142u, 1u, 2u, 0xf8a4u, 0x0206u },
+    { 0x144u, 1u, 2u, 0x3860u, 0x80c2u },
+    { 0x146u, 1u, 2u, 0xf8a4u, 0xe017u },
+    { 0x148u, 1u, 2u, 0x3862u, 0xb28au },
+    { 0x14au, 1u, 2u, 0xf8a4u, 0x2a0bu },
+    { 0x14cu, 1u, 2u, 0x3864u, 0xd80au },
+    { 0x14eu, 1u, 2u, 0xe011u, 0xb209u },
+    { 0x150u, 1u, 2u, 0x6cebu, 0x2201u },
+    { 0x152u, 1u, 2u, 0x7e1au, 0x408au },
+    { 0x154u, 1u, 2u, 0xf8b3u, 0xf640u },
+    { 0x156u, 1u, 2u, 0xe012u, 0x6109u },
+    { 0x158u, 1u, 2u, 0x3a00u, 0x420au },
+    { 0x15au, 1u, 2u, 0x8a98u, 0xd003u },
+    { 0x15cu, 1u, 2u, 0xbf18u, 0x6003u },
+    { 0x15eu, 1u, 2u, 0x2201u, 0x6043u },
+    { 0x160u, 1u, 2u, 0xf8c4u, 0x6083u },
+    { 0x162u, 1u, 2u, 0x285cu, 0xe009u },
+    { 0x164u, 1u, 2u, 0x8a1au, 0x6cebu },
+    { 0x166u, 1u, 2u, 0x8adbu, 0x7e1au },
+    { 0x168u, 1u, 2u, 0xf8a4u, 0x2a00u },
+    { 0x16au, 1u, 2u, 0xe862u, 0xbf18u },
+    { 0x16cu, 1u, 2u, 0xf8a4u, 0x2201u },
+    { 0x16eu, 1u, 2u, 0x2860u, 0x6002u },
+    { 0x170u, 1u, 2u, 0xf8a4u, 0x6919u },
+    { 0x172u, 1u, 2u, 0x0864u, 0x695au },
+    { 0x174u, 1u, 2u, 0xf8a4u, 0x6041u },
+    { 0x176u, 1u, 2u, 0x3866u, 0x6082u },
 };
 
 static long sc3(long n, long a, long b, long c) {
@@ -443,7 +444,7 @@ static int vmode_toggle_action(int req_on) {
         }
     }
 
-    /* 3. Pure RAM: RO probe of all 43 halfwords to determine live state. */
+    /* 3. Pure RAM: RO probe of all 41 halfwords to determine live state. */
     rc = probe_ro(fd, &pr);
     if (rc != 0) {
         set_status(A7C_TR("系统错误", "Sys Err"));
@@ -465,7 +466,7 @@ static int vmode_toggle_action(int req_on) {
     int want_enable = req_on ? 1 : 0;
     if ((want_enable && pr.state == VM_ST_PATCHED) || (!want_enable && pr.state == VM_ST_STOCK)) {
         VM_BSS->active = want_enable ? 1u : 0u;
-        set_status(want_enable ? A7C_TR("5K超采 ON", "FHD OS ON") : "OFF");
+        set_status(want_enable ? A7C_TR("30帧5K ON", "FHD30 OS") : "OFF");
         rc = 0;
         goto out;
     }
@@ -474,7 +475,7 @@ static int vmode_toggle_action(int req_on) {
     rc = apply_rw(fd, want_enable);
     if (rc == 0) {
         VM_BSS->active = want_enable ? 1u : 0u;
-        set_status(want_enable ? A7C_TR("5K超采 ON", "FHD OS ON") : "OFF");
+        set_status(want_enable ? A7C_TR("30帧5K ON", "FHD30 OS") : "OFF");
     } else if (rc == -6 || rc == -8) {
         set_status(A7C_TR("写入已回滚", "Rolled Back"));
     } else {

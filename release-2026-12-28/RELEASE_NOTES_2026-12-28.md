@@ -13,9 +13,8 @@
 
 | 文件名 | 菜单名 | 版本 | 大小 (B) | `flags` | 核心功能 | SHA-256 |
 | :--- | :--- | :---: | ---: | :---: | :--- | :--- |
-| `VideoPP.mod` | `视频自动PP` | v2.0 | 7,388 | `0x28` | 已合并原 `VideoPPSlot` 为单模块子菜单（`目标PP: PP10/9/8`、`滤镜联动: 录像暂停/保持开启`），按 MENU 自启 | `0d637fc95b6f73ddf70b304bdfe757bb73631e5a268c0d2cabae1d044fc717cc` |
-| `VideoPPSlot.mod` | *(已合并)* | v1.3 | 2,212 | `0x10` | 旧版独立切槽模块，已被 `VideoPP.mod` v2.0 替代（无需再安装） | `869b87b2273a976448a23ee17411a71892d21b70c439c265c4fcfad33e6cc2e7` |
-| `VModeFHD30OS.mod` | `1080p 5K超采` | v12.1 | 2,200 | `0x08` | 1080p 30p 全幅 5K 超采 + APS-C 30/24p 4K 超采；NTSC/PAL 全制式通用，按 MENU 自启（建议拍照档开机按 MENU 激活） | `db992c6e12d9c7f7f8c4284a2e4681753b05721573c948ae50aae1d94152c72c` |
+| `VideoPP.mod` | `视频自动PP` | v2.0 | 7,152 | `0x28` | 已合并原 `VideoPPSlot` 为单模块子菜单（精简为仅保留 `目标PP: PP10/9/8`，固定自动暂停 LUT），按 MENU 自启 | `16429b52c24cc1ce4eb4e47a49d89a236c12478c3cfdfd471d32d04548522d19` |
+| `VModeFHD30OS.mod` | `1080p 30帧 5K超采` | v12.2 | 2,212 | `0x08` | 严格限定 1080p 30p/25p 开启超采（修复 60p/50p 卡死），NTSC/PAL 通用，按 MENU 自启（拍照档开机按 MENU 激活） | `65b6d244642507682206404edc03511d9e01c0ca93b5aac64f17a5c5da4e66c9` |
 | `FHD422.mod` | `1080p 10b 422` | v1.1 | 3,428 | `0x28` | 按 MENU 自启，1080p 50M `High 4:2:2` 10-bit (~96 Mbps)；NTSC/PAL 全制式通用，支持机内回放，切 4K 不影响，含 `OpenGate32` 互斥保护 | `fda235177a0ab0667bb04fa32bc3a43afb0a23affdd48a85ae76f2eedefff02e` |
 | `SteadyRec.mod` | `录影自动关防抖` | v1.2 | 3,428 | `0x08` | 录影自动关防抖、停录恢复；按 MENU 自启（注意：录影中途断电会使防抖留在关，按需开启） | `057ebc48ceacb0f64047fdb67570d6f8a85b7c66183348a887b9bafd447f4b27` |
 | `RecFrame.mod` | *(无菜单自启)* | v4.2 | 9,328 | `0x08` | 录制实心红框叠加层（`6 px` 四角闭合，挂钩 `libMWF.so + 0x043b18`，支持 `SD:/RECFRAME.CFG` 微调） | `8195c8df9e95869c21e0fb68862d7a5ea2067d45c508c510f22eb302d82bbb21` |

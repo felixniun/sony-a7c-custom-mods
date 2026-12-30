@@ -6,11 +6,11 @@
 [![Safety](https://img.shields.io/badge/Mode-Pure%20RAM%20SMOD%20v2-orange)](#)
 [![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
-> **🔥 最新更新（2026-12-29 稳定性修复）**：
-> - **`VideoPP.mod`（v2.0）**：把原来的 `VideoPPSlot.mod` **合并进来**了，现在只需要装这一个插件（省 1 个插件槽位），在子菜单里就能直接选 `PP10 / PP9 / PP8` 和滤镜联动，体积精简到 **7.4 KB**，运行更稳。
-> - **`FHD422.mod`（v1.1）**：现在 **NTSC / PAL 全制式都能正常用**，增加了和 `OpenGate32` 的防冲突保护，体积精简到 **3.4 KB**。
-> - **`VModeFHD30OS.mod`（v12.1）**：已改为**按 `MENU` 自动开启**，**NTSC / PAL 全制式通用**，体积 **2.2 KB**（建议开机在拍照 P/A/S/M 档按一次 `MENU` 激活）。
-> - **`SteadyRec.mod`（v1.2）**：已改为**按 `MENU` 自动开启**，运行更稳，体积 **3.4 KB**；小提示：录像中途突然断电会导致机身防抖留在关闭状态，需要回原厂菜单手动打开，建议按需使用。
+> **🔥 最新更新（2026-12-30）**：
+> - **`VModeFHD30OS.mod`（v12.2）**：**修复切到 1080p 60p/50p 卡死的问题**！现在严格只对 1080p 30p（PAL 25p）开启超采，原厂 60p/50p/24p/4K 完全不受影响；菜单名改为 `1080p 30帧 5K超采`。
+> - **`VideoPP.mod`（v2.0 精简版）**：子菜单精简为只选 `目标PP（PP10/PP9/PP8）`，视频/录像期间自动暂停滤镜、退出自动恢复；旧版 `VideoPPSlot.mod` 已正式移除（**只需装 `VideoPP.mod` 一个**，省 1 个插件槽位）。
+> - **`FHD422.mod`（v1.1）**：NTSC / PAL 全制式通用，增加防冲突保护。
+> - **`SteadyRec.mod`（v1.2）**：按 `MENU` 自动开启，优化稳定性；小提示：录像中途突然断电会导致防抖留在关闭状态，需要回原厂菜单手动打开。
 
 > **🤖 AI Agent 一句话刷入**
 >
@@ -18,7 +18,7 @@
 
 基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库（含全部 6 个自制插件的完整 C 源码、独立构建脚本与预编译 `.mod`，**不再二次分发任何上游预编译二进制**）：
 
-- **6 个自制主力插件**（含 **`FHD OS v12` 超采**、**`FHD422` 10-bit 4:2:2**、**`Auto PP`** 等完整源码与构建脚本）
+- **5 个自制主力插件**（含 **`1080p 30帧 5K超采`**、**`FHD422` 10-bit 4:2:2**、**`VideoPP` 自动 PP** 等完整源码与构建脚本；原 `VideoPPSlot.mod` 已合并）
 - **1 个本地 `AUTO_ON` 开关脚本**（[`tools/enable_mod_auto_on.py`](tools/enable_mod_auto_on.py)，用于在您自行下载的上游 `.mod` 上本地开启开机自启）
 
 > **安全声明**：所有插件均为**纯内存 `SMOD v2` 模块**，**不刷写固件 / eMMC、不写入 `Backup.bin`**。拔电池冷重启或移除 `SD:/mods/` 下对应 `.mod` 文件即可 100% 恢复原厂状态。  
@@ -37,9 +37,8 @@
 
 | 插件 | 菜单名 | 版本 | 大小 | 启动方式 | 功能简介 |
 | :--- | :--- | :---: | ---: | :---: | :--- |
-| **`VideoPP.mod`** | `视频自动PP` | v2.0 | 7.4 KB | 按 MENU 自启 + 子菜单 | 已合并 `VideoPPSlot`（**不用再单独装**），切视频档或录像时自动开 PP 并暂停滤镜，子菜单直接切换 `PP10/9/8` |
-| **`VideoPPSlot.mod`** | *(已合并)* | v1.3 | 2.2 KB | *(可删掉)* | 已被 `VideoPP.mod` v2.0 替代，**不用再装**，省 1 个插件槽位 |
-| **`VModeFHD30OS.mod`** | `1080p 5K超采` | v12.1 | 2.2 KB | 按 MENU 自启 + 开关 | 1080p 30p 改为 5K 超采（APS-C 4K 超采），NTSC/PAL 通用，画质更清晰锐利 |
+| **`VideoPP.mod`** | `视频自动PP` | v2.0 | 7.0 KB | 按 MENU 自启 + 子菜单 | 已合并 `VideoPPSlot`（**只需装这一个**），切视频档或录像自动开 PP 并暂停滤镜，子菜单直接切换 `PP10/9/8` |
+| **`VModeFHD30OS.mod`** | `1080p 30帧 5K超采` | v12.2 | 2.2 KB | 按 MENU 自启 + 开关 | 只对 1080p 30p/25p 开启超采（**修复 60p/50p 卡死**），NTSC/PAL 通用，画质更清晰锐利 |
 | **`FHD422.mod`** | `1080p 10b 422` | v1.1 | 3.4 KB | 按 MENU 自启 + 子菜单 | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），NTSC/PAL 通用，支持机内直接回放，切 4K 不影响 |
 | **`SteadyRec.mod`** | `录影自动关防抖` | v1.2 | 3.4 KB | 按 MENU 自启 + 开关 | 开始录像自动关闭防抖、停录恢复；录像中途断电防抖会留在关，建议按需开启 |
 | **`RecFrame.mod`** | *(无菜单)* | v4.2 | 9.3 KB | 无菜单自启 | 录像时屏幕四周显示实心红框提示，停止/进菜单自动隐藏 |
@@ -166,7 +165,7 @@ sony-a7c-custom-mods/
     ├── MANIFEST.sha256
     ├── RELEASE_NOTES_2026-12-28.md
     └── mods/
-        └── custom/              # 6 个自制主力插件
+        └── custom/              # 5 个自制主力插件
 ```
 
 ---

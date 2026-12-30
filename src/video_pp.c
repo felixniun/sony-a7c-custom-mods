@@ -7,7 +7,7 @@
  *     on every option change).
  *   - Submenu items (__smod_bss + 0):
  *       cfg[0]: Target PP  (0 = PP10, 1 = PP9, 2 = PP8)
- *       cfg[1]: LUT Sync   (0 = Auto Pause LookPicker LUT in Movie/REC, 1 = Keep LUT On)
+ *     (LookPicker LUT is automatically paused in Movie/REC and restored on exit.)
  *   - Thread-Safe Architecture:
  *       All viewUnified2.so singleton lookups, BackupManager reads, and 44-param App2Obj table
  *       conversions run ONLY in vpp_on() on the Appframework UI thread and cache PP0/PP8/PP9/PP10
@@ -111,7 +111,7 @@ typedef void *(*fn_get_inst_t)(void);
 typedef uint32_t (*fn_get_dial_t)(void *self, uint32_t flag);
 
 struct vpp_bss {
-    uint8_t  cfg[8];          /* +0x00: SMNU cfg[0]=Target PP (0=PP10,1=PP9,2=PP8), cfg[1]=LUT (0=AutoPause,1=KeepOn) */
+    uint8_t  cfg[8];          /* +0x00: SMNU cfg[0]=Target PP (0=PP10,1=PP9,2=PP8) */
     uint32_t magic;
     uint32_t inited;
     uint32_t enabled;
@@ -336,7 +336,8 @@ static uint32_t target_pp_from_cfg(volatile struct vpp_bss *st) {
 }
 
 static int lut_keep_on(volatile struct vpp_bss *st) {
-    return st->cfg[1] != 0u;
+    (void)st;
+    return 0; /* Always auto-pause LookPicker LUT in Movie/REC and restore on exit. */
 }
 
 static uint32_t pp_no_to_cache_idx(uint32_t pp_no) {
@@ -1068,5 +1069,5 @@ void vpp_cfg(int reason) {
     }
     /* Defer PP command dispatch to worker thread hook so MENU UI thread never blocks on IPC. */
     __atomic_store_n(&st->apply_req, 1u, __ATOMIC_RELEASE);
-    log_line(st, "cfg", target_pp_from_cfg(st), (uint32_t)st->cfg[1]);
+    log_line(st, "cfg", target_pp_from_cfg(st), 0u);
 }
