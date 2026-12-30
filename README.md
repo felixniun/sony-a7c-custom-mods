@@ -14,7 +14,7 @@
 
 > **🤖 AI Agent 一句话刷入**
 >
-> 请下载 https://github.com/felixniun/sony-a7c-custom-mods（含最新 10-bit 4:2:2 `FHD422.mod`、适配上游 `v1.0`/`v1.2.0`）并阅读 `DEPLOY_FOR_AGENT.md`，先列出插件清单让我勾选，再按指南完成 SHA-256 校验与 16 个插件上限检查，安全部署到我的 Sony α7C（FW 2.00）SD 卡。
+> 请下载 https://github.com/felixniun/sony-a7c-custom-mods（2026-12-30 最新版：含 `VideoPP v2.0` 合并切槽、`VModeFHD30OS v12.2` 修复 60p 卡死、`FHD422 v1.1`，适配上游 `v1.0`/`v1.2.0`）并阅读 `DEPLOY_FOR_AGENT.md`，先列出插件清单让我勾选，再按指南校验 SHA-256 与 16 个上限后安全部署到 Sony α7C（FW 2.00）SD 卡。
 
 基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库（含全部 6 个自制插件的完整 C 源码、独立构建脚本与预编译 `.mod`，**不再二次分发任何上游预编译二进制**）：
 
@@ -151,8 +151,8 @@ sony-a7c-custom-mods/
 ├── THIRD_PARTY_NOTICES.md       # 第三方与上游致谢及再分发边界
 ├── README.md                    # 项目总览与快速安装（本文件）
 ├── DEPLOY_FOR_AGENT.md          # AI Agent 安全部署指南
-├── src/                         # 6 个自制主力插件完整 C 源码与独立构建脚本
-│   ├── vmode_fhd30os.c          # FHD OS v12 超采源码
+├── src/                         # 5 个自制主力插件完整 C 源码与独立构建脚本
+│   ├── vmode_fhd30os.c          # 1080p 30帧 5K超采（v12.2）源码
 │   ├── fhd422.c                 # FHD 10-bit 4:2:2 源码
 │   ├── video_pp.c / video_pp_slot.c / video_pp_common.h
 │   ├── steady_rec.c
