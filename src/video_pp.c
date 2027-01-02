@@ -499,6 +499,9 @@ static int send_pp_cmd(volatile struct vpp_bss *st, uint32_t pp_no) {
     mem_zero(msg, sizeof(msg));
     st->objmsg_ctor(msg, PP_CAT, PP_MID_SET_CMD);
 
+    __atomic_store_n(&st->in_self, 1u, __ATOMIC_RELEASE);
+    dmb_ish();
+
     if (st->set_relay && st->ctor_u32) {
         uint32_t rp[4];
         mem_zero(rp, sizeof(rp));
@@ -539,13 +542,11 @@ static int send_pp_cmd(volatile struct vpp_bss *st, uint32_t pp_no) {
         }
     }
 
-    __atomic_store_n(&st->in_self, 1u, __ATOMIC_RELEASE);
-    dmb_ish();
     int rc = st->sym_iss_async(obj, msg);
-    dmb_ish();
-    __atomic_store_n(&st->in_self, 0u, __ATOMIC_RELEASE);
 
     st->objmsg_dtor(msg);
+    dmb_ish();
+    __atomic_store_n(&st->in_self, 0u, __ATOMIC_RELEASE);
     st->last_pp_rc = rc;
     return rc;
 }
@@ -727,7 +728,8 @@ static int vpp_obj_async_hook(void *obj, void *cmd) {
         int is_mode_cmd = (cat == PP_CAT && (mid == 0x751bu || mid == 0x8513u));
         rc = orig ? orig(obj, cmd) : 0;
         if (is_mode_cmd) {
-            check_pending_updates(st, 1, 1);
+            uint32_t cur_tid = (uint32_t)sys3(SYS_GETTID, 0u, 0u, 0u);
+            check_pending_updates(st, 1, (cur_tid != st->ui_tid) ? 1 : 0);
         }
         (void)__atomic_sub_fetch(&st->in_hook, 1u, __ATOMIC_ACQ_REL);
         return rc;
@@ -759,17 +761,15 @@ static uint32_t vpp_obj_set_hook(void *self, uint32_t key, const void *param) {
             } else if (val == VAL_EE_MOVIE || val == VAL_EE_STILL ||
                        val == VAL_EE_HSMOVIE || val == VAL_EE_SHSMOVIE) {
                 st->ee_type = val;
-                check_pending_updates(st, 1, 1);
-            } else {
-                check_pending_updates(st, 0, 1);
+                check_pending_updates(st, 1, 0);
             }
         } else if (key == PARAM_SQ_MODE && (uintptr_t)param >= 0x10000u) {
             uint32_t val = (*(const uint32_t *)param) & 0xffffu;
             if (val == VAL_SQ_ON)       st->sq_submode = 1u;
             else if (val == VAL_SQ_OFF) st->sq_submode = 0u;
-            check_pending_updates(st, 1, 1);
+            check_pending_updates(st, 1, 0);
         } else if (key == PARAM_EXP_MODE) {
-            check_pending_updates(st, 1, 1);
+            check_pending_updates(st, 1, 0);
         }
     }
 
