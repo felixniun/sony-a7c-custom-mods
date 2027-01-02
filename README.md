@@ -2,23 +2,26 @@
 
 [![Target](https://img.shields.io/badge/Camera-Sony%20%CE%B17C%20(ILCE--7C)-black)](#)
 [![Firmware](https://img.shields.io/badge/Firmware-Ver.%202.00%20Only-blue)](#)
-[![Release](https://img.shields.io/badge/Release-2026--12--28-brightgreen)](release-2026-12-28/RELEASE_NOTES_2026-12-28.md)
+[![Release](https://img.shields.io/badge/Release-2027--01--02-brightgreen)](release-2026-12-28/RELEASE_NOTES_2026-12-28.md)
 [![Safety](https://img.shields.io/badge/Mode-Pure%20RAM%20SMOD%20v2-orange)](#)
 [![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
-> **🔥 最新更新（2026-12-30）**：
+> **🔥 最新更新（2027-01-02）**：
+> - **`HDFilter.mod`（新功能 · 机内高光柔光滤镜）**：拍完 JPG 自动在机内叠加类似黑柔（Black Pro-Mist）的高光扩散柔光效果，无需后期！在 `MENU → Mods` 中开启，内置二级菜单可调 **强度（1 弱 / 2 中 / 3 强）** 和 **画质（Q92 / Q95 / Q97 / Q99 极清）**，4 核并行加速（实拍 `Q99` 约 `13.9 秒/张`，`Q92` 约 `11.3 秒/张`）。默认手动开启，不用时关掉即可。
+>
+> **历史更新（2026-12-30）**：
 > - **`VModeFHD30OS.mod`（v12.2）**：**修复切到 1080p 60p/50p 卡死的问题**！现在严格只对 1080p 30p（PAL 25p）开启超采，原厂 60p/50p/24p/4K 完全不受影响；菜单名改为 `1080p 30帧 5K超采`。
 > - **`VideoPP.mod`（v2.0 精简版）**：子菜单精简为只选 `目标PP（PP10/PP9/PP8）`，视频/录像期间自动暂停滤镜、退出自动恢复；旧版 `VideoPPSlot.mod` 已正式移除（**只需装 `VideoPP.mod` 一个**，省 1 个插件槽位）。
 > - **`FHD422.mod`（v1.1）**：NTSC / PAL 全制式通用，增加防冲突保护。
 > - **`SteadyRec.mod`（v1.2）**：按 `MENU` 自动开启，优化稳定性；小提示：录像中途突然断电会导致防抖留在关闭状态，需要回原厂菜单手动打开。
 
-> **🤖 AI Agent 一句话刷入**
+> **🤖 AI Agent 一句话刷入（永久通用，每次更新无需改词）**
 >
-> 请下载 https://github.com/felixniun/sony-a7c-custom-mods（2026-12-30 最新版：含 `VideoPP v2.0` 合并切槽、`VModeFHD30OS v12.2` 修复 60p 卡死、`FHD422 v1.1`，适配上游 `v1.0`/`v1.2.0`）并阅读 `DEPLOY_FOR_AGENT.md`，先列出插件清单让我勾选，再按指南校验 SHA-256 与 16 个上限后安全部署到 Sony α7C（FW 2.00）SD 卡。
+> 请从 https://github.com/felixniun/sony-a7c-custom-mods 拉取最新 `main` 分支，阅读最新的 `DEPLOY_FOR_AGENT.md` 和 `MANIFEST.sha256`，先列出当前全部可选插件清单让我勾选，再按指南校验 SHA-256 与 16 个上限后安全部署到 Sony α7C（FW 2.00）SD 卡。
 
-基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库（含全部 6 个自制插件的完整 C 源码、独立构建脚本与预编译 `.mod`，**不再二次分发任何上游预编译二进制**）：
+基于 [waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)（**`v1.0` / `v1.2.0` SD-Boot**）制作的 **Sony α7C（`ILCE-7C`）FW 2.00** 开源 `SMOD v2` 增量插件仓库：
 
-- **5 个自制主力插件**（含 **`1080p 30帧 5K超采`**、**`FHD422` 10-bit 4:2:2**、**`VideoPP` 自动 PP** 等完整源码与构建脚本；原 `VideoPPSlot.mod` 已合并）
+- **6 个自制主力插件**（含 **`HDFilter` 机内高光柔光**、**`1080p 30帧 5K超采`**、**`FHD422` 10-bit 4:2:2**、**`VideoPP` 自动 PP** 等）
 - **1 个本地 `AUTO_ON` 开关脚本**（[`tools/enable_mod_auto_on.py`](tools/enable_mod_auto_on.py)，用于在您自行下载的上游 `.mod` 上本地开启开机自启）
 
 > **安全声明**：所有插件均为**纯内存 `SMOD v2` 模块**，**不刷写固件 / eMMC、不写入 `Backup.bin`**。拔电池冷重启或移除 `SD:/mods/` 下对应 `.mod` 文件即可 100% 恢复原厂状态。  
@@ -26,7 +29,7 @@
 
 ---
 
-## 最新整合发布（`2026-12-28`）
+## 最新整合发布
 
 所有最新 `.mod` 产物与 SHA-256 校验清单位于 [`release-2026-12-28/`](release-2026-12-28/)：
 
@@ -37,13 +40,22 @@
 
 | 插件 | 菜单名 | 版本 | 大小 | 启动方式 | 功能简介 |
 | :--- | :--- | :---: | ---: | :---: | :--- |
+| **`HDFilter.mod`** | `HDF` | 最新 | 51.6 KB | 手动开关 + 子菜单 | 拍完 JPG 自动在机内叠加黑柔风格高光柔光效果，4 核并行加速；可调 `强度 (弱/中/强)` 与 `画质 (Q92/95/97/99)` |
 | **`VideoPP.mod`** | `视频自动PP` | v2.0 | 7.0 KB | 按 MENU 自启 + 子菜单 | 已合并 `VideoPPSlot`（**只需装这一个**），切视频档或录像自动开 PP 并暂停滤镜，子菜单直接切换 `PP10/9/8` |
 | **`VModeFHD30OS.mod`** | `1080p 30帧 5K超采` | v12.2 | 2.2 KB | 按 MENU 自启 + 开关 | 只对 1080p 30p/25p 开启超采（**修复 60p/50p 卡死**），NTSC/PAL 通用，画质更清晰锐利 |
 | **`FHD422.mod`** | `1080p 10b 422` | v1.1 | 3.4 KB | 按 MENU 自启 + 子菜单 | 1080p 50M 升级为真 10-bit 4:2:2（约 96 Mbps），NTSC/PAL 通用，支持机内直接回放，切 4K 不影响 |
 | **`SteadyRec.mod`** | `录影自动关防抖` | v1.2 | 3.4 KB | 按 MENU 自启 + 开关 | 开始录像自动关闭防抖、停录恢复；录像中途断电防抖会留在关，建议按需开启 |
 | **`RecFrame.mod`** | *(无菜单)* | v4.2 | 9.3 KB | 无菜单自启 | 录像时屏幕四周显示实心红框提示，停止/进菜单自动隐藏 |
 
-### 二、为上游插件本地开启开机自启（`tools/enable_mod_auto_on.py`）
+### 二、`HDFilter.mod`（机内高光柔光滤镜）使用说明
+
+在 **`MENU → Mods`** 中开启即可对新拍的 JPG 自动叠加黑柔风格高光扩散效果，默认手动开启，不需要时在菜单关闭即可：
+
+- **强度**：`1 弱` / **`2 中`（默认）** / `3 强`
+- **画质**：`Q92 标准` / `Q95 高清` / `Q97 超清` / **`Q99 极清`（默认）**
+- **耗时参考**（α7C 6000×4000 实拍）：默认 `Q99` 约 **13.9 秒/张**（文件约 10.6 MB，细节极清）；想要更快速出片可在子菜单切到 `Q92`，约 **11.3 秒/张**。
+
+### 三、为上游插件本地开启开机自启（`tools/enable_mod_auto_on.py`）
 
 为遵守上游 `NOTICE` 中“不得未经书面许可二次再分发未开源预编译二进制产物”的条款，本仓库**已移除**此前直接分发的 `MenuTouchFull.mod` 与 `SoftSkinMenu.mod` 预编译副本。
 
@@ -56,7 +68,7 @@ python3 tools/enable_mod_auto_on.py <SD或本地路径>/SoftSkinMenu.mod
 
 该脚本仅在本地修改 `SMOD v2` 文件头偏移 `0x08` 处的 `flags` 字段，置位 `AUTO_ON`（`0x08`，例如 `0x04 → 0x0c`），不改动任何代码段或重定位表；加 `--disable` 可恢复默认关闭，加 `--dry-run` 可预览改动。
 
-### 三、`FHD422.mod`（10-bit 4:2:2）推荐使用说明
+### 四、`FHD422.mod`（10-bit 4:2:2）推荐使用说明
 
 插件**开机默认开启**，切到 **`XAVC S HD` 50M** 档位即可直接开拍（支持机内回放，切回 4K 自动恢复原厂模式）。如需调整，进入 `MENU → Mods → FHD 10b 4:2:2 >`：
 
@@ -93,8 +105,8 @@ python3 tools/enable_mod_auto_on.py <SD或本地路径>/SoftSkinMenu.mod
 
 ```text
 SD:/mods/
+├── HDFilter.mod                 # 机内高光柔光滤镜（手动开关）
 ├── VideoPP.mod
-├── VideoPPSlot.mod
 ├── VModeFHD30OS.mod
 ├── FHD422.mod
 ├── SteadyRec.mod
@@ -128,7 +140,7 @@ SD:/mods/
 
 ## 从源码构建
 
-所有 6 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
+原有 5 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
 
 ```bash
 python3 src/build_fhd30os.py    # VModeFHD30OS.mod (FHD OS v12 5K/4K 超采 + 非对称滤波)
@@ -151,7 +163,7 @@ sony-a7c-custom-mods/
 ├── THIRD_PARTY_NOTICES.md       # 第三方与上游致谢及再分发边界
 ├── README.md                    # 项目总览与快速安装（本文件）
 ├── DEPLOY_FOR_AGENT.md          # AI Agent 安全部署指南
-├── src/                         # 5 个自制主力插件完整 C 源码与独立构建脚本
+├── src/                         # 自制插件 C 源码与独立构建脚本
 │   ├── vmode_fhd30os.c          # 1080p 30帧 5K超采（v12.2）源码
 │   ├── fhd422.c                 # FHD 10-bit 4:2:2 源码
 │   ├── video_pp.c / video_pp_slot.c / video_pp_common.h
@@ -165,7 +177,7 @@ sony-a7c-custom-mods/
     ├── MANIFEST.sha256
     ├── RELEASE_NOTES_2026-12-28.md
     └── mods/
-        └── custom/              # 5 个自制主力插件
+        └── custom/              # 6 个自制主力插件（含 HDFilter.mod）
 ```
 
 ---
