@@ -6,7 +6,12 @@
 !/NOTICE
 !/THIRD_PARTY_NOTICES.md
 !/README.md
+!/README.en.md
 !/DEPLOY_FOR_AGENT.md
+!/docs/
+/docs/*
+!/docs/manuals/
+!/docs/manuals/**
 !/assets/
 !/assets/**
 !/src/
