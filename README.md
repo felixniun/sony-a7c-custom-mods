@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-64748B)](LICENSE)
 
 > **🔥 最新更新（2027-01-02）**：
-> - **`HevcRec.mod`（v0.23 · H.265/HEVC 视频录制）**：新增纯 **8-bit 4:2:0 H.265 (`hvc1`)** 录制，支持 **4K（60M/100M）** 与 **1080p 60p/50p**（内置多档省码率），**默认关闭**，需要时在 `MENU → Mods` 手动开启。注意：相机无 H.265 硬件解码器，机内仅可看缩略图，回放请在手机/电脑上进行；与 `VModeFHD30OS.mod` 请勿同时开启。
+> - **`HevcRec.mod`（v0.23 · H.265/HEVC 视频录制）**：新增纯 **8-bit 4:2:0 H.265 (`hvc1`)** 录制，支持 **4K（60M/100M）** 与 **1080p 60p/50p**（内置多档省码率），**默认关闭**，需要时在 `MENU → Mods` 手动开启。注意：相机无 H.265 硬件解码器，机内仅可看缩略图，回放请在手机/电脑上进行。
 > - **`HDFilter.mod`（新功能 · 机内高光柔光滤镜）**：拍完 JPG 自动在机内叠加类似黑柔（Black Pro-Mist）的高光扩散柔光效果，无需后期！在 `MENU → Mods` 中开启，内置二级菜单可调 **强度（1 弱 / 2 中 / 3 强）** 和 **画质（Q92 / Q95 / Q97 / Q99 极清）**，4 核并行加速（实拍 `Q99` 约 `13.9 秒/张`，`Q92` 约 `11.3 秒/张`）。默认关闭，需要时在菜单手动开启。
 >
 > **历史更新（2026-12-30）**：
@@ -41,7 +41,7 @@
 
 | 插件 | 菜单名 | 版本 | 大小 | 启动方式 | 功能简介 |
 | :--- | :--- | :---: | ---: | :---: | :--- |
-| **`HevcRec.mod`** | `H265 Video v0.23` | v0.23 | 18.5 KB | 默认关闭 + 子菜单 | 纯 8-bit 4:2:0 H.265 录制，支持 4K + 1080p60/50 与多档省码率；机内看缩略图（回放需导出），勿与 `VModeFHD30OS` 同时开启 |
+| **`HevcRec.mod`** | `H265 Video v0.23` | v0.23 | 18.5 KB | 默认关闭 + 子菜单 | 纯 8-bit 4:2:0 H.265 录制，支持 4K + 1080p60/50 与多档省码率；机内看缩略图（回放需导出） |
 | **`HDFilter.mod`** | `HDF` | 最新 | 51.6 KB | 默认关闭 + 子菜单 | 拍完 JPG 自动在机内叠加黑柔风格高光柔光效果，4 核并行加速；可调 `强度 (弱/中/强)` 与 `画质 (Q92/95/97/99)` |
 | **`VideoPP.mod`** | `视频自动PP` | v2.0 | 7.0 KB | 按 MENU 自启 + 子菜单 | 已合并 `VideoPPSlot`（**只需装这一个**），切视频档或录像自动开 PP 并暂停滤镜，子菜单直接切换 `PP10/9/8` |
 | **`VModeFHD30OS.mod`** | `1080p 30帧 5K超采` | v12.2 | 2.2 KB | 按 MENU 自启 + 开关 | 只对 1080p 30p/25p 开启超采（**修复 60p/50p 卡死**），NTSC/PAL 通用，画质更清晰锐利 |
@@ -143,7 +143,7 @@ SD:/mods/
 
 ## 从源码构建
 
-全部 6 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
+全部 7 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
 
 ```bash
 python3 src/build_fhd30os.py    # VModeFHD30OS.mod (FHD OS v12 5K/4K 超采 + 非对称滤波)
@@ -151,6 +151,7 @@ python3 src/build_fhd422.py     # FHD422.mod       (1080p 10-bit 4:2:2)
 python3 src/build_video_pp.py   # VideoPP.mod + VideoPPSlot.mod
 python3 src/build_steady_rec.py # SteadyRec.mod
 python3 src/build_rec_frame.py  # RecFrame.mod
+python3 src/build_hevc_rec.py   # HevcRec.mod      (8-bit 4:2:0 H.265)
 cd src/hdfilter && bash build.sh && python3 verify_mod.py  # HDFilter.mod
 ```
 
