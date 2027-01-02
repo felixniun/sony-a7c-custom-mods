@@ -486,13 +486,13 @@ static uint32_t sr_mwf_add_hook(void *self, uint32_t key, const void *param) {
 
 static void attach_got_hooks(volatile struct sr_bss *st) {
     uint32_t mask = st->hook_mask;
-    if (st->slot_mwf_add && *st->slot_mwf_add != &sr_mwf_add_hook) {
+    if (!(mask & 1u) && st->slot_mwf_add && *st->slot_mwf_add != &sr_mwf_add_hook) {
         st->prev_mwf_add = *st->slot_mwf_add;
         dsb_sy();
         *st->slot_mwf_add = &sr_mwf_add_hook;
         mask |= 1u;
     }
-    if (st->slot_obj_set && *st->slot_obj_set != &sr_obj_set_hook) {
+    if (!(mask & 2u) && st->slot_obj_set && *st->slot_obj_set != &sr_obj_set_hook) {
         st->prev_obj_set = *st->slot_obj_set;
         dsb_sy();
         *st->slot_obj_set = &sr_obj_set_hook;
@@ -505,11 +505,11 @@ static void attach_got_hooks(volatile struct sr_bss *st) {
 
 static void detach_got_hooks_safe(volatile struct sr_bss *st) {
     uint32_t mask = st->hook_mask;
-    if (st->slot_mwf_add && *st->slot_mwf_add == &sr_mwf_add_hook && st->prev_mwf_add) {
+    if ((mask & 1u) && st->slot_mwf_add && *st->slot_mwf_add == &sr_mwf_add_hook && st->prev_mwf_add) {
         *st->slot_mwf_add = st->prev_mwf_add;
         mask &= ~1u;
     }
-    if (st->slot_obj_set && *st->slot_obj_set == &sr_obj_set_hook && st->prev_obj_set) {
+    if ((mask & 2u) && st->slot_obj_set && *st->slot_obj_set == &sr_obj_set_hook && st->prev_obj_set) {
         *st->slot_obj_set = st->prev_obj_set;
         mask &= ~2u;
     }
@@ -596,6 +596,12 @@ int sr_life(int enable) {
         if (!__atomic_load_n(&st->inited, __ATOMIC_ACQUIRE)) return 0;
         __atomic_store_n(&st->enabled, 0u, __ATOMIC_RELEASE);
         dmb_ish();
+        if (__atomic_exchange_n(&st->auto_disabled, 0u, __ATOMIC_ACQ_REL)) {
+            __atomic_store_n(&st->is_rec, 0u, __ATOMIC_RELEASE);
+            apply_ss(st, 1u);
+        } else {
+            __atomic_store_n(&st->is_rec, 0u, __ATOMIC_RELEASE);
+        }
         detach_got_hooks_safe(st);
         set_status("OFF");
         log_line("off", st->hook_mask, st->off_cnt);
@@ -613,7 +619,7 @@ int sr_life(int enable) {
     __atomic_store_n(&st->enabled, 1u, __ATOMIC_RELEASE);
     dmb_ish();
     attach_got_hooks(st);
-    set_status(A7C_TR("录影关防抖 ON", "REC SS OFF"));
+    set_status(A7C_TR("关防抖 ON", "REC SS OFF"));
     log_line("on", st->hook_mask, st->ss_obj);
     return 0;
 }

@@ -17,7 +17,7 @@
  *   - Hardened Lifecycle (WP-1..WP-7 compliant):
  *       * ZERO runtime RWX mmap2 allocations (no PROT_EXEC, no cacheflush).
  *       * ZERO blocking sleep syscalls (atomic in_hook refcount + CLOCK_MONOTONIC + sched_yield).
- *       * ZERO LookPicker log polling (deterministic SMNU cfg[1] LUT Sync control).
+ *       * ZERO LookPicker log polling (always auto-pauses LookPicker LUT in Movie/REC and restores on exit).
  *       * ZERO Backup.bin writes (CommonRelayParam(1) = 0x77770000 | pp_no skips Bkup_Write).
  *       * Default build emits ZERO /tmp_bt or /tmp logs (-DDEBUG_LOG capped at 8 KiB).
  */
@@ -959,6 +959,13 @@ int vpp_on(int arg) {
         }
     }
 
+    static const uint8_t sig_tbl_init[6] = {0x4fu, 0xf4u, 0xfcu, 0x73u, 0x03u, 0x60u};
+    static const uint8_t sig_app2obj[6]  = {0x2du, 0xe9u, 0xf0u, 0x41u, 0x0du, 0x46u};
+    if (!sig_eq((const void *)(uintptr_t)(st->obj_base + OFF_PP_TABLE_INIT), sig_tbl_init, 6u) ||
+        !sig_eq((const void *)(uintptr_t)(st->obj_base + OFF_PP_APP2OBJ), sig_app2obj, 6u)) {
+        st->err = 6u;
+        return -6;
+    }
     st->fn_pp_tbl_init = (fn_pp_tbl_init_t)(uintptr_t)(st->obj_base + OFF_PP_TABLE_INIT + 1u);
     st->fn_pp_app2obj  = (fn_pp_app2obj_t)(uintptr_t)(st->obj_base + OFF_PP_APP2OBJ + 1u);
     st->fn_pp_tbl_init((void *)st->pp_tbl);
@@ -1020,6 +1027,18 @@ int vpp_off(int arg) {
 
     __atomic_store_n(&st->enabled, 0u, __ATOMIC_RELEASE);
     dmb_ish();
+
+    /* Restore active auto-PP back to PP0 so ISP does not retain PP8/PP9/PP10 after disabling. */
+    if (st->auto_pp_active) {
+        (void)send_pp_cmd(st, 0u);
+        st->auto_pp_active = 0u;
+        st->applied_pp = 0u;
+        st->user_pp_no = 0u;
+        st->pp_off_cnt++;
+    }
+    st->in_movie_dial = 0u;
+    st->pre_rec = 0u;
+    st->is_rec = 0u;
 
     /* Restore LookPicker LUT mask if currently suspended so user is never left muted. */
     if (st->lut_suspended) {
