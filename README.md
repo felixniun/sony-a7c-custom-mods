@@ -140,7 +140,7 @@ SD:/mods/
 
 ## 从源码构建
 
-原有 5 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
+全部 6 个自制主力插件的完整 C 源码均位于 [`src/`](src/)（使用 `clang` + `ld.lld` 编译为 Cortex-A5 Thumb-2 软浮点 `SMOD v2` 模块，零依赖本机路径，构建产物输出至 `build/`）：
 
 ```bash
 python3 src/build_fhd30os.py    # VModeFHD30OS.mod (FHD OS v12 5K/4K 超采 + 非对称滤波)
@@ -148,6 +148,7 @@ python3 src/build_fhd422.py     # FHD422.mod       (1080p 10-bit 4:2:2)
 python3 src/build_video_pp.py   # VideoPP.mod + VideoPPSlot.mod
 python3 src/build_steady_rec.py # SteadyRec.mod
 python3 src/build_rec_frame.py  # RecFrame.mod
+cd src/hdfilter && bash build.sh && python3 verify_mod.py  # HDFilter.mod
 ```
 
 > `src/smod/` 中的 `pack_smod.py` 与 `mod_v2.ld` 衍生自 `ivica00/bionz-x-research`（MIT License，见 [`src/smod/LICENSE_MIT.txt`](src/smod/LICENSE_MIT.txt)）。
@@ -170,6 +171,7 @@ sony-a7c-custom-mods/
 │   ├── steady_rec.c
 │   ├── rec_frame.c
 │   ├── build_*.py               # 零硬编码路径构建脚本（输出到 build/）
+│   ├── hdfilter/                # HDFilter 机内高光柔光滤镜完整源码与构建脚本
 │   └── smod/                    # MIT SMOD v2 打包器与链接脚本
 ├── tools/
 │   └── enable_mod_auto_on.py    # 本地开启/关闭 SMOD v2 AUTO_ON 位的零依赖脚本
