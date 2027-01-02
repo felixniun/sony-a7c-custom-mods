@@ -2,7 +2,6 @@
 
 - **最终版本**：`VideoPP.mod` **v2.0**（`7,152 B`，`flags=0x28` **`SMNU + AUTO_ON`** 按 `MENU` 自动启动；已合并原 `VideoPPSlot.mod`，**无需再安装 `VideoPPSlot.mod`**）
 - **菜单显示**：第 7 页 `Mods` → `视频自动PP >`（子菜单仅保留 `目标PP: PP10|PP9|PP8`；`LookPicker` LUT 在视频档/录像期间自动暂停、退出时自动恢复）
-- **源码**：[`src/video_pp.c`](../../src/video_pp.c)
 - **v2.0 安全加固**：彻底移除 `SYS_NANOSLEEP`（改原子 `in_hook` + `sched_yield`）、彻底移除运行时 RWX 跳板页与 `video_pp.shm`、移除失效的 `look_picker.log` 轮询（固定视频/录像自动暂停 LUT，不再提供冗余的`滤镜联动`子菜单项）、默认零日志、零 `Backup.bin` 写入。
 
 ## 核心功能
@@ -18,7 +17,3 @@
 删除 `SD:/mods/VideoPP.mod` 并拔电池冷重启即可（如卡中仍残留旧版 `VideoPPSlot.mod`，一并删除可省 1 个插件槽位）。
 
 ---
-
-## 相关文档
-
-- [源码](../../src/video_pp.c) · [构建脚本](../../src/build_video_pp.py)

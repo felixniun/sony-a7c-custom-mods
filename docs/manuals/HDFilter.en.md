@@ -4,8 +4,6 @@
 
 - **Target Camera**: Sony ILCE-7C (α7C) FW 2.00 (`4× Cortex-A5 r0p1`, no NEON)
 - **Current Version**: v4.5+ (`52,820 B`, SHA-256 `1d191aaaf2873d485c8dda9de00ab4b21c4b2facf63aff56d4b7ff6e8645ffdd`)
-- **Artifact Location**: [`release-2026-12-28/mods/custom/HDFilter.mod`](../../release-2026-12-28/mods/custom/HDFilter.mod)
-- **Related Docs**: [Source](../../src/hdfilter/src/hdf_mod.c) · [Build Script](../../src/hdfilter/build.sh)
 
 ---
 

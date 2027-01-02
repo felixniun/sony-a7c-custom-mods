@@ -3,8 +3,6 @@
 [中文](RecFrame.md) | **English**
 
 - **Final Version**: **v4.2** (`9,328 B`, `flags=0x08`, headless auto-start)
-- **Source**: [`src/rec_frame.c`](../../src/rec_frame.c)
-- **Build Script**: [`src/build_rec_frame.py`](../../src/build_rec_frame.py)
 
 ## Key Features
 
@@ -30,7 +28,3 @@ thick=6 alpha=255 tint=0 demo=0
 Delete `SD:/mods/RecFrame.mod` and cold reboot.
 
 ---
-
-## Related Documentation
-
-- [Source](../../src/rec_frame.c) · [Build Script](../../src/build_rec_frame.py)

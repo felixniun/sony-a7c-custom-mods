@@ -4,8 +4,6 @@
 
 - **Final Version**: **v12.2** (`2,212 B`, `flags=0x08` auto-on on `MENU`)
 - **Menu Entry**: Page 7 `Mods` → `1080p 30帧 5K超采` (status `30帧5K ON` / `OFF`; switch back to still mode to toggle off or cold reboot to revert)
-- **Source**: [`src/vmode_fhd30os.c`](../../src/vmode_fhd30os.c)
-- **Build Script**: [`src/build_fhd30os.py`](../../src/build_fhd30os.py)
 
 ## Key Features
 
@@ -40,7 +38,3 @@ Same-position equal-scale crop comparison (left: stock 1080p; center: `FHD OS v1
 ![Stock 1080p vs FHD OS v12 oversampled 1080p vs native 4K](../../assets/fhd-os-compare.jpg)
 
 ---
-
-## Related Documentation
-
-- [Source](../../src/vmode_fhd30os.c) · [Build Script](../../src/build_fhd30os.py)

@@ -5,7 +5,6 @@
 - **Target Camera**: Sony ILCE-7C (α7C) FW 2.00 (`/version.txt == 39119_05.2021111501`)
 - **Current Version**: **v0.23** (standalone pure **8-bit 4:2:0 Main `hvc1`** release)
 - **Size & Checksum**: `18,956 B` / `flags=0x20` (off by default, 5-item `SMNU` submenu) / SHA-256 `9f7b37d4d683b53c215a51a9b392b4527ecde67b1b21139dedb096e8cac8180a`
-- **Related Docs**: [Source](../../src/hevc_rec.c)
 
 ---
 
@@ -32,13 +31,6 @@ Switches Sony α7C **4K (60M/100M)** and **1080p 60p/50p** recording to **H.265 
 - **Mutual exclusion**: Conflicts with `VModeFHD30OS.mod` (5K oversampling); do not enable both simultaneously.
 - Pure RAM: zero firmware/eMMC writes, zero `Backup.bin`, zero `/tmp/`, zero RWX, zero VFP/NEON.
 
-## 4. Build, Test & Rollback
-
-```bash
-python3 src/build_hevc_rec.py
-python3 tests/test_hevc_rec_offline.py
-python3 tests/test_hevc_rec_qemu.py
-python3 tools/diagnostics/check_hevc_clip.py /path/to/Cxxxx.MP4
-```
+## 4. Rollback
 
 - **Rollback**: Delete `SD:/mods/HevcRec.mod` and cold reboot.

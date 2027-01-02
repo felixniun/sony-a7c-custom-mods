@@ -1,8 +1,6 @@
 # `RecFrame.mod`（录制实心红框叠加层）
 
 - **最终版本**：**v4.2**（`9,328 B`，`flags=0x08` 无菜单开机自启）
-- **源码**：[`src/rec_frame.c`](../../src/rec_frame.c)
-- **构建脚本**：[`src/build_rec_frame.py`](../../src/build_rec_frame.py)
 
 ## 核心功能
 
@@ -28,7 +26,3 @@ thick=6 alpha=255 tint=0 demo=0
 删除 `SD:/mods/RecFrame.mod` 并冷重启即可。
 
 ---
-
-## 相关文档
-
-- [源码](../../src/rec_frame.c) · [构建脚本](../../src/build_rec_frame.py)

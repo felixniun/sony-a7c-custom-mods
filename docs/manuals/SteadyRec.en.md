@@ -4,8 +4,6 @@
 
 - **Final Version**: **v1.2** (`3,428 B`, `flags=0x08` auto-on on `MENU`)
 - **Status**: `SYS_NANOSLEEP` completely removed (replaced with atomic `in_hook` + `sched_yield` quiet wait); switched to `GetObjIf(8)` and trimmed to 2 GOT slots (`libMWF+0x043b18`, `libObj+0x013d09d8`); zero logging by default. Pending cold-reboot re-verification.
-- **Source**: [`src/steady_rec.c`](../../src/steady_rec.c)
-- **Build Script**: [`src/build_steady_rec.py`](../../src/build_steady_rec.py)
 
 ## Behavior
 
@@ -28,7 +26,3 @@
 - Delete `SD:/mods/SteadyRec.mod` and cold reboot to revert.
 
 ---
-
-## Related Documentation
-
-- [Source](../../src/steady_rec.c) · [Build Script](../../src/build_steady_rec.py)

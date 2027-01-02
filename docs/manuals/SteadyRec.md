@@ -2,8 +2,6 @@
 
 - **最终版本**：**v1.2**（`3,428 B`，`flags=0x08` 按 `MENU` 自动开启）
 - **当前状态**：已彻底移除 `SYS_NANOSLEEP`（改原子 `in_hook` + `sched_yield` 静默等待），改用 `GetObjIf(8)` 精简为 2 个 GOT 槽（`libMWF+0x043b18`、`libObj+0x013d09d8`），默认零日志；待冷重启复验
-- **源码**：[`src/steady_rec.c`](../../src/steady_rec.c)
-- **构建脚本**：[`src/build_steady_rec.py`](../../src/build_steady_rec.py)
 
 ## 核心行为
 
@@ -26,7 +24,3 @@
 - 删除 `SD:/mods/SteadyRec.mod` 并冷重启即可恢复原状。
 
 ---
-
-## 相关文档
-
-- [源码](../../src/steady_rec.c) · [构建脚本](../../src/build_steady_rec.py)

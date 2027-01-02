@@ -2,8 +2,6 @@
 
 - **最终版本**：**v12.2**（`2,212 B`，`flags=0x08` 开机按 `MENU` 自动开启）
 - **菜单显示**：第 7 页 `Mods` → `1080p 30帧 5K超采`（状态栏 `30帧5K ON` / `OFF`；可随时切回拍照档点关或冷重启还原）
-- **源码**：[`src/vmode_fhd30os.c`](../../src/vmode_fhd30os.c)
-- **构建脚本**：[`src/build_fhd30os.py`](../../src/build_fhd30os.py)
 
 ## 核心功能
 
@@ -38,7 +36,3 @@
 ![原生 1080p、FHD OS v12 超采 1080p 与原生 4K 放大对比](../../assets/fhd-os-compare.jpg)
 
 ---
-
-## 相关文档
-
-- [源码](../../src/vmode_fhd30os.c) · [构建脚本](../../src/build_fhd30os.py)

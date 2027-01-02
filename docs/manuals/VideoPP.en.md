@@ -4,7 +4,6 @@
 
 - **Final Version**: `VideoPP.mod` **v2.0** (`7,152 B`, `flags=0x28` **`SMNU + AUTO_ON`** on `MENU`; merges former `VideoPPSlot.mod` — **do not install `VideoPPSlot.mod`**)
 - **Menu Entry**: Page 7 `Mods` → `视频自动PP >` (submenu contains only `目标PP: PP10|PP9|PP8`; `LookPicker` LUT is always paused automatically in movie mode / while recording and restored on exit)
-- **Source**: [`src/video_pp.c`](../../src/video_pp.c)
 - **v2.0 Safety Hardening**: Removed `SYS_NANOSLEEP` (replaced with atomic `in_hook` + `sched_yield`), removed runtime RWX trampoline page and `video_pp.shm`, removed obsolete `look_picker.log` polling, zero logging by default, zero `Backup.bin` writes.
 
 ## Key Features
@@ -20,7 +19,3 @@
 Delete `SD:/mods/VideoPP.mod` and cold reboot (also remove any leftover `VideoPPSlot.mod` to free a plugin slot).
 
 ---
-
-## Related Documentation
-
-- [Source](../../src/video_pp.c) · [Build Script](../../src/build_video_pp.py)
